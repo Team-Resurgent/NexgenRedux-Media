@@ -2,7 +2,7 @@
 
 class ShapesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     float t = 0;
 
     void update(float dt) { t += dt; }

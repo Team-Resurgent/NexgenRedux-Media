@@ -57,10 +57,10 @@ class Wisp : Behaviour
 
 class WispsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Texture@ sheet = Assets::texture("global:picture/sprite-wisp.png");
-    Texture@ bricks = Assets::texture("global:picture/bricks.png");
-    Texture@ tiles = Assets::texture("global:picture/tiles.png");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Texture@ sheet = Assets::texture("shared:picture/sprite-wisp.png");
+    Texture@ bricks = Assets::texture("shared:picture/bricks.png");
+    Texture@ tiles = Assets::texture("shared:picture/tiles.png");
     array<string> map = {
         "###########",
         "#....#....#",

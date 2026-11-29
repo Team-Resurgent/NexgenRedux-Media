@@ -8,10 +8,10 @@ class Title
 
 class LauncherScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ accept = Assets::sound("global:sound/accept.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ accept = Assets::sound("shared:sound/accept.wav");
     array<string> drives = { "Scenes", "E", "F", "G" };
     array<Title@> titles;
     array<string> waiting;          // folders still to look in

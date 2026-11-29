@@ -2,8 +2,8 @@
 
 class LoadingScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
     array<Texture@> pictures(12);
     array<Tween> shown(12);
     array<bool> seen(12);

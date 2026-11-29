@@ -26,17 +26,17 @@ class Spark
 class PatrolScreen : Screen
 {
     Texture@ stars = Assets::texture("asset:stars.png");
-    Font@ font = Assets::font("global:freesans.sfn", 28);
-    Font@ big = Assets::font("global:freesans.sfn", 70);
-    Sound@ laser = Assets::sound("global:sound/laser.wav");
-    Sound@ zap = Assets::sound("global:sound/zap.wav");
-    Sound@ hitSound = Assets::sound("global:sound/hit.wav");
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
-    Sound@ gate = Assets::sound("global:sound/gate.wav");
-    Sound@ lose = Assets::sound("global:sound/lose.wav");
-    Sound@ startSound = Assets::sound("global:sound/accept.wav");
-    Sound@ engine = Assets::sound("global:sound/engine.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 28);
+    Font@ big = Assets::font("engine:freesans.sfn", 70);
+    Sound@ laser = Assets::sound("shared:sound/laser.wav");
+    Sound@ zap = Assets::sound("shared:sound/zap.wav");
+    Sound@ hitSound = Assets::sound("shared:sound/hit.wav");
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
+    Sound@ gate = Assets::sound("shared:sound/gate.wav");
+    Sound@ lose = Assets::sound("shared:sound/lose.wav");
+    Sound@ startSound = Assets::sound("shared:sound/accept.wav");
+    Sound@ engine = Assets::sound("shared:sound/engine.wav");
     Voice hum;
 
     // Left of the screen sounds from the left.

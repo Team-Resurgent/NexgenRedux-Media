@@ -44,7 +44,8 @@ Everything that the [Nexgen Redux](https://github.com/Team-Resurgent/NexgenRedux
 | `media/showcase/<name>/screen.json` | A demo's title, description and place in the menu, and what to press when it is shown off, and for how long |
 | `media/showcase/<name>/main.as` | Its script |
 | `media/showcase/<name>/asset` | Its own pictures, sounds and scene files |
-| `media/global` | Fonts, sounds, models and shaders that demos share |
+| `media/engine` | The engine's own: its menus and scripts to include, a font, certificates |
+| `media/showcase/shared` | Fonts, sounds, music, models and shaders that the showcase's screens share, and their theme |
 
 Add a folder and it appears in the menu. How to write one is in the
 [guide](https://team-resurgent.github.io/NexgenRedux-Docs/guide.html).

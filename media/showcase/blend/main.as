@@ -7,7 +7,7 @@ class Particle
 
 class BlendScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     array<Particle> sparks(260);   // reused for ever, so nothing is allocated while it burns
     float t = 0;
 

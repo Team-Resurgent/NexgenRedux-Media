@@ -11,9 +11,9 @@ class Gear
 
 class MachinesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ title = Assets::font("global:font/chunky.fnt", 36);
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ title = Assets::font("shared:font/chunky.fnt", 36);
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
     array<Vec2> ground;
     Entity@ buggy;
     Entity@ back;

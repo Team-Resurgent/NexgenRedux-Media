@@ -7,8 +7,8 @@ const uint Petals = 9;
 
 class ReloadScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 60);
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 60);
     Tween arrive;
 
     void onEnter() { arrive = Tween(0, 1, 0.7f, EaseOvershoot); }

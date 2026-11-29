@@ -1,4 +1,4 @@
-// Helpers for those the game moves by itself: #include "global:ai.as"
+// Helpers for those the game moves by itself: #include "engine:ai.as"
 //
 // An Agent is something that walks (a walker entity), with a role:
 //   "guard"   stands where it was put, looking the way it faced; chases what it sees, searches, then goes back

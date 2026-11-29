@@ -19,10 +19,10 @@ class Case
 
 class CasesScreen : Screen
 {
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Sound@ flick = Assets::sound("global:sound/case.wav");
-    Sound@ open = Assets::sound("global:sound/whoosh.wav");
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Sound@ flick = Assets::sound("shared:sound/case.wav");
+    Sound@ open = Assets::sound("shared:sound/whoosh.wav");
     array<Case@> cases;
     Mesh@ face = Mesh();
     Mesh@ label = Mesh();

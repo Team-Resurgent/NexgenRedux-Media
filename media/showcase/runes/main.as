@@ -23,14 +23,14 @@ class Rune
 
 class RunesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 52);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ turn = Assets::sound("global:sound/whoosh.wav");
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
-    Sound@ bell = Assets::sound("global:sound/bell.wav");
-    Sound@ win = Assets::sound("global:sound/win.wav");
-    Sound@ lose = Assets::sound("global:sound/lose.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 52);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ turn = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
+    Sound@ bell = Assets::sound("shared:sound/bell.wav");
+    Sound@ win = Assets::sound("shared:sound/win.wav");
+    Sound@ lose = Assets::sound("shared:sound/lose.wav");
 
     array<Rune@> runes(Size * Size);
     int column = 3, row = 3;

@@ -3,12 +3,12 @@
 
 class DashboardScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ open = Assets::sound("global:sound/accept.wav");
-    Sound@ back = Assets::sound("global:sound/back.wav");
-    Sound@ sweep = Assets::sound("global:sound/whoosh.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ open = Assets::sound("shared:sound/accept.wav");
+    Sound@ back = Assets::sound("shared:sound/back.wav");
+    Sound@ sweep = Assets::sound("shared:sound/whoosh.wav");
     Texture@ wall = Assets::texture("asset:cellwall.png");
     Texture@ disc = Assets::texture("asset:disc.png");
     Model@ cellModel = Assets::model("asset:cell.glb");

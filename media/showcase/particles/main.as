@@ -2,9 +2,9 @@
 
 class ParticlesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
     array<string> names = { "Campfire", "Fountain", "Snow", "Fireworks", "Galaxy" };
     uint chosen = 0;
     array<Entity@> emitters;

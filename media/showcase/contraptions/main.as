@@ -10,9 +10,9 @@ class Rock
 
 class ContraptionsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
-    Sound@ knock = Assets::sound("global:sound/hit.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
+    Sound@ knock = Assets::sound("shared:sound/hit.wav");
     array<Vec2> hills;
     array<Rock@> rocks;
     Entity@ car;

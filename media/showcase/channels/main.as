@@ -31,16 +31,16 @@ const float CardHigh = 312;
 
 class ChannelsScreen : Screen
 {
-    Font@ huge = Assets::font("global:freesans.sfn", 40);
-    Font@ big = Assets::font("global:freesans.sfn", 30);
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ small = Assets::font("global:freesans.sfn", 19);
-    Font@ tiny = Assets::font("global:freesans.sfn", 16);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ slide = Assets::sound("global:sound/whoosh.wav");
-    Sound@ yes = Assets::sound("global:sound/accept.wav");
-    Sound@ back = Assets::sound("global:sound/back.wav");
-    Texture@ avatar = Assets::texture("global:picture/avatar.png");
+    Font@ huge = Assets::font("engine:freesans.sfn", 40);
+    Font@ big = Assets::font("engine:freesans.sfn", 30);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ small = Assets::font("engine:freesans.sfn", 19);
+    Font@ tiny = Assets::font("engine:freesans.sfn", 16);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ slide = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ yes = Assets::sound("shared:sound/accept.wav");
+    Sound@ back = Assets::sound("shared:sound/back.wav");
+    Texture@ avatar = Assets::texture("shared:picture/avatar.png");
     Texture@ stage = Assets::texture("asset:stage.png");
     Texture@ stageGlow = Assets::texture("asset:stage-glow.png");
     Texture@ cardShape = Assets::texture("asset:card.png");   // white, with soft round corners
@@ -107,7 +107,7 @@ class ChannelsScreen : Screen
                     k.about = Screens::description(s);
                 }
             if (ids[i] == "main") { k.title = "Every demo"; k.about = Screens::count + " of them, of every kind"; }
-            @k.art = Assets::texture("global:picture/demos/" + ids[i] + ".jpg");
+            @k.art = Assets::texture("shared:picture/demos/" + ids[i] + ".jpg");
             ch.cards.insertLast(k);
         }
         channels.insertLast(ch);

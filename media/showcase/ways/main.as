@@ -3,8 +3,8 @@
 
 class WaysScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ small = Assets::font("global:freesans.sfn", 18);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ small = Assets::font("engine:freesans.sfn", 18);
     float t = 0;
 
     // The loop the ship flies, and where its points are when still.

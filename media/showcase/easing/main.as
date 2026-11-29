@@ -2,7 +2,7 @@
 
 class EasingScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
     array<string> names = { "linear", "smooth", "bounce", "ease in", "ease out", "overshoot" };
     float t = 0;
 

@@ -155,15 +155,15 @@ class PowerUp : Behaviour {}
 
 class ShooterScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
     Texture@ nebula = Assets::texture("asset:nebula.png");
     Texture@ stars = Assets::texture("asset:stars.png");
-    Sound@ shotSound = Assets::sound("global:sound/pop.wav");
-    Sound@ boomSound = Assets::sound("global:sound/boom.wav");
-    Sound@ coinSound = Assets::sound("global:sound/coin.wav");
-    Sound@ winSound = Assets::sound("global:sound/win.wav");
-    Sound@ loseSound = Assets::sound("global:sound/lose.wav");
+    Sound@ shotSound = Assets::sound("shared:sound/pop.wav");
+    Sound@ boomSound = Assets::sound("shared:sound/boom.wav");
+    Sound@ coinSound = Assets::sound("shared:sound/coin.wav");
+    Sound@ winSound = Assets::sound("shared:sound/win.wav");
+    Sound@ loseSound = Assets::sound("shared:sound/lose.wav");
 
     int score = 0, best = 0, lives = 3, wave = 0;
     float shake = 0, scroll = 0;

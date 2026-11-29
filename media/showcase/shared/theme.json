@@ -1,0 +1,3 @@
+{
+  "sounds": { "move": "shared:sound/move.wav", "accept": "shared:sound/accept.wav", "back": "shared:sound/whoosh.wav", "change": "shared:sound/move.wav" }
+}

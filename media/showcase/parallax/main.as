@@ -7,7 +7,7 @@ class ParallaxScreen : Screen
     Texture@ farStars = Assets::texture("asset:stars1.png");
     Texture@ nearStars = Assets::texture("asset:stars2.png");
     Texture@ ship = Assets::texture("asset:ship.png");
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
 
     float travel = 0;
     float speed = 120;

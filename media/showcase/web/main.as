@@ -2,8 +2,8 @@
 
 class WebScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
     array<string> titles = { "What is new in Nexgen", "The demos", "A plain page", "Somewhere that isn't safe" };
     array<string> urls = { "https://api.github.com/repos/Team-Resurgent/NexgenRedux/commits?per_page=6", "https://raw.githubusercontent.com/Team-Resurgent/NexgenRedux-Media/main/README.md", "http://example.com/", "https://expired.badssl.com/" };
     int chosen = 0;

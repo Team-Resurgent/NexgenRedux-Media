@@ -3,7 +3,7 @@
 
 class VideoScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     Video@ film = Assets::video("asset:mandel.mpg");
     Entity@ card;
     float t = 0;

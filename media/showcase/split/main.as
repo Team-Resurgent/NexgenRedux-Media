@@ -1,7 +1,7 @@
 // Two of them in the same world, each with a view of its own. The second is played by a second gamepad,
 // or plays itself.
 
-Sound@ chime = Assets::sound("global:sound/coin.wav");
+Sound@ chime = Assets::sound("shared:sound/coin.wav");
 array<int> scores = { 0, 0 };
 
 class Gem : Behaviour
@@ -20,12 +20,12 @@ class Gem : Behaviour
 
 class SplitScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 52);
-    Model@ robot = Assets::model("global:model/robot.glb");
-    Model@ crystal = Assets::model("global:model/crystal.glb");
-    Model@ tree = Assets::model("global:model/oak.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 52);
+    Model@ robot = Assets::model("shared:model/robot.glb");
+    Model@ crystal = Assets::model("shared:model/crystal.glb");
+    Model@ tree = Assets::model("shared:model/oak.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
     array<Entity@> robots;
     array<Entity@> gems;
     array<float> yaws = { 0.6f, 3.4f };

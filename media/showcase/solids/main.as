@@ -2,7 +2,7 @@
 
 class SolidsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     array<Entity@> things;
     array<Entity@> lamps;
     float around = 0.4f;

@@ -3,10 +3,10 @@
 
 class EndlessScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Model@ pine = Assets::model("global:model/pine.glb");
-    Model@ oak = Assets::model("global:model/oak.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Model@ pine = Assets::model("shared:model/pine.glb");
+    Model@ oak = Assets::model("shared:model/oak.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
     Vec3 eye(0, 20, 40);
     float yaw = 0;
     float bank = 0;

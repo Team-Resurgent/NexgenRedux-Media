@@ -4,13 +4,13 @@
 
 class LensScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ small = Assets::font("global:freesans.sfn", 18);
-    Model@ column = Assets::model("global:model/column.glb");
-    Model@ robot = Assets::model("global:model/robot.glb");
-    Model@ lantern = Assets::model("global:model/lantern.glb");
-    Texture@ splash = Assets::texture("global:picture/decal-splash.png");
-    Texture@ scorch = Assets::texture("global:picture/decal-scorch.png");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ small = Assets::font("engine:freesans.sfn", 18);
+    Model@ column = Assets::model("shared:model/column.glb");
+    Model@ robot = Assets::model("shared:model/robot.glb");
+    Model@ lantern = Assets::model("shared:model/lantern.glb");
+    Texture@ splash = Assets::texture("shared:picture/decal-splash.png");
+    Texture@ scorch = Assets::texture("shared:picture/decal-scorch.png");
     Effect@ rays;
     array<string> names = { "Ambient occlusion", "Reflections", "Depth of field", "Auto exposure", "God rays" };
     array<bool> on = { true, true, false, false, true };
@@ -25,7 +25,7 @@ class LensScreen : Screen
         depth = Space::depthEffects;
         // Our own shader for god rays needs to see how far away things are.
         if (depth)
-            @rays = Assets::effect("global:effect/rays.fx");
+            @rays = Assets::effect("shared:effect/rays.fx");
         // A dark, polished floor, in tiles.
         Mesh@ floor = Mesh();
         for (int z = -10; z < 10; z++)

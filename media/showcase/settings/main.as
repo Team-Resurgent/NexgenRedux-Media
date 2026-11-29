@@ -3,11 +3,11 @@
 
 class SettingsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ small = Assets::font("global:freesans.sfn", 20);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ accept = Assets::sound("global:sound/accept.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ small = Assets::font("engine:freesans.sfn", 20);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ accept = Assets::sound("shared:sound/accept.wav");
     array<string> actions = { "up", "down", "left", "right", "accept", "cancel", "fire", "alternate" };
     array<string> volumes = { "Everything", "Effects", "Music" };
     uint chosen = 0;

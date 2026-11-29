@@ -2,11 +2,11 @@
 
 class SketchScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
-    Texture@ bricks = Assets::texture("global:picture/bricks.png");
-    Texture@ planks = Assets::texture("global:picture/planks.png");
-    Texture@ clouds = Assets::texture("global:picture/sky-clouds.png");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
+    Texture@ bricks = Assets::texture("shared:picture/bricks.png");
+    Texture@ planks = Assets::texture("shared:picture/planks.png");
+    Texture@ clouds = Assets::texture("shared:picture/sky-clouds.png");
     float t = 0;
 
     void update(float dt) { t += dt; }

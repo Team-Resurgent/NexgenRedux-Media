@@ -2,13 +2,13 @@
 
 class EmbersScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
-    Sound@ fire = Assets::sound("global:sound/fire.wav");
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
-    Sound@ water = Assets::sound("global:sound/waves.wav");
-    Model@ campfire = Assets::model("global:model/campfire.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
+    Sound@ fire = Assets::sound("shared:sound/fire.wav");
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
+    Sound@ water = Assets::sound("shared:sound/waves.wav");
+    Model@ campfire = Assets::model("shared:model/campfire.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
     array<string> names = { "Campfire", "Explosions", "Fountain", "Snow", "Fireworks" };
     array<Entity@> things;
     int kind = 0;

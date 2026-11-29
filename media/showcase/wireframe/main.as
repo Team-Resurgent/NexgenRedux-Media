@@ -2,7 +2,7 @@
 
 class WireframeScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
     array<Vec3> points;
     array<uint> edges;
     float t = 0;

@@ -4,8 +4,8 @@
 
 class SoundsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
     array<string> names = { "kick", "snare", "hat", "bell", "pluck", "pop", "hit", "wall",
                             "coin", "boom", "whoosh", "win", "lose", "move", "accept", "back" };
     array<Sound@> sounds;
@@ -22,7 +22,7 @@ class SoundsScreen : Screen
     SoundsScreen()
     {
         for (uint i = 0; i < names.length(); i++)
-            sounds.insertLast(Assets::sound("global:sound/" + names[i] + ".wav"));
+            sounds.insertLast(Assets::sound("shared:sound/" + names[i] + ".wav"));
     }
 
     void onEnter() { start(Coroutine(this.drums)); }

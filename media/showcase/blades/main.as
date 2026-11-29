@@ -25,12 +25,12 @@ const float Bend = 26;        // of its middle, sideways
 
 class BladesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ small = Assets::font("global:freesans.sfn", 20);
-    Font@ tab = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Sound@ slide = Assets::sound("global:sound/whoosh.wav");
-    Sound@ move = Assets::sound("global:sound/move.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ small = Assets::font("engine:freesans.sfn", 20);
+    Font@ tab = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Sound@ slide = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ move = Assets::sound("shared:sound/move.wav");
     Texture@ metal = Assets::texture("asset:metal.png");
     Texture@ runnerLeft = Assets::texture("asset:runner-left.png");
     Texture@ runnerRight = Assets::texture("asset:runner-right.png");

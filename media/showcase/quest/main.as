@@ -1,7 +1,7 @@
 // A small game made from two scenes, as the scene editor saves them: the village, where a key opens the ring,
 // and the island beyond it, with crystals to gather. The scenes say what is where, which triggers do what,
 // and what the HUD shows; this script only walks, follows, and keeps the score.
-#include "global:scene.as"
+#include "engine:scene.as"
 
 // Turns, and bobs a little.
 class Spin : Behaviour
@@ -25,13 +25,13 @@ class Spin : Behaviour
 
 class QuestScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 48);
-    Sound@ chime = Assets::sound("global:sound/coin.wav");
-    Sound@ gate = Assets::sound("global:sound/gate.wav");
-    Sound@ jump = Assets::sound("global:sound/whoosh.wav");
-    Sound@ step = Assets::sound("global:sound/step.wav");
-    Model@ robot = Assets::model("global:model/robot.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 48);
+    Sound@ chime = Assets::sound("shared:sound/coin.wav");
+    Sound@ gate = Assets::sound("shared:sound/gate.wav");
+    Sound@ jump = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ step = Assets::sound("shared:sound/step.wav");
+    Model@ robot = Assets::model("shared:model/robot.glb");
 
     Level level;
     Entity@ hero;

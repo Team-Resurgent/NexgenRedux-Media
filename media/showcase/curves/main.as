@@ -3,10 +3,10 @@
 
 class CurvesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 20);
-    Font@ title = Assets::font("global:font/chunky.fnt", 36);
-    Font@ pixel = Assets::imageFont("global:font/pixel.png", " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:-+=\'()/%", 21);
-    Texture@ wisp = Assets::texture("global:picture/sprite-wisp.png");
+    Font@ font = Assets::font("engine:freesans.sfn", 20);
+    Font@ title = Assets::font("shared:font/chunky.fnt", 36);
+    Font@ pixel = Assets::imageFont("shared:font/pixel.png", " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:-+=\'()/%", 21);
+    Texture@ wisp = Assets::texture("shared:picture/sprite-wisp.png");
     Batch@ wisps;
     array<Vec2> drift;
     Curve@ curve;

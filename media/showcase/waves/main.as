@@ -5,7 +5,7 @@ class WavesScreen : Screen
     Texture@ water = Assets::texture("asset:water.png");
     Texture@ ship = Assets::texture("asset:ship.png");
     array<Texture@> ripples;
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
 
     Vec2 position(640, 400);
     Vec2 velocity;

@@ -2,8 +2,8 @@
 // The engine keeps what they do (the items, moving between them, choosing one); this file only draws them.
 // A game restyles them by changing this file. If it is missing or breaks, they are drawn as plain text.
 
-Font@ big = Assets::font("global:freesans.sfn", 34);
-Font@ small = Assets::font("global:freesans.sfn", 22);
+Font@ big = Assets::font("engine:freesans.sfn", 34);
+Font@ small = Assets::font("engine:freesans.sfn", 22);
 
 // Over the paused screen: its title, then the items, the chosen one lit.
 void drawPause(Canvas@ c, const string &in title, const array<string> &in items, int chosen)

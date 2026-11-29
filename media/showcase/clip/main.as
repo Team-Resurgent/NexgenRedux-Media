@@ -2,7 +2,7 @@
 
 class ClipScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
     int chosen = 0;
     float scroll = 0;
     float t = 0;

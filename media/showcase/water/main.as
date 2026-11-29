@@ -3,8 +3,8 @@
 
 class WaterScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 54);
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 54);
     array<string> styles = { "calm", "sea", "choppy", "storm", "cartoon" };
     array<string> names = { "Calm", "Sea", "Choppy", "Storm", "Cartoon" };
     uint style = 1;
@@ -16,7 +16,7 @@ class WaterScreen : Screen
         Space::water(0, Color(0.12f, 0.36f, 0.5f, 0.8f));
         Space::farthest(260);
         Space::shadows(0.6f, 40);
-        Space::grass(Assets::model("global:model/grass.glb"), App::platform == "Original Xbox" ? 0.5f : 2, 30);
+        Space::grass(Assets::model("shared:model/grass.glb"), App::platform == "Original Xbox" ? 0.5f : 2, 30);
         use(1);
     }
 

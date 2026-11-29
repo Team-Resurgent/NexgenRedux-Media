@@ -1,6 +1,6 @@
 // A world to walk about in: land, water, trees, houses, a day that passes, and someone to be.
 
-Sound@ chime = Assets::sound("global:sound/coin.wav");
+Sound@ chime = Assets::sound("shared:sound/coin.wav");
 int found = 0;
 float darkness = 0;
 
@@ -54,25 +54,25 @@ class Firefly : Behaviour
 
 class ExploreScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Sound@ jump = Assets::sound("global:sound/whoosh.wav");
-    Sound@ fire = Assets::sound("global:sound/fire.wav");
-    Sound@ step = Assets::sound("global:sound/step.wav");
-    Sound@ splash = Assets::sound("global:sound/splash.wav");
-    Sound@ waves = Assets::sound("global:sound/waves.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Sound@ jump = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ fire = Assets::sound("shared:sound/fire.wav");
+    Sound@ step = Assets::sound("shared:sound/step.wav");
+    Sound@ splash = Assets::sound("shared:sound/splash.wav");
+    Sound@ waves = Assets::sound("shared:sound/waves.wav");
     Voice sea;
-    Model@ campfire = Assets::model("global:model/campfire.glb");
-    Model@ robot = Assets::model("global:model/robot.glb");
-    array<Model@> trees = { Assets::model("global:model/pine.glb"), Assets::model("global:model/oak.glb") };
-    Model@ bush = Assets::model("global:model/bush.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
-    Model@ house = Assets::model("global:model/house.glb");
-    Model@ lantern = Assets::model("global:model/lantern.glb");
-    Model@ well = Assets::model("global:model/well.glb");
-    Model@ crystal = Assets::model("global:model/crystal.glb");
-    Model@ mushroom = Assets::model("global:model/mushroom.glb");
-    Model@ grass = Assets::model("global:model/grass.glb");
+    Model@ campfire = Assets::model("shared:model/campfire.glb");
+    Model@ robot = Assets::model("shared:model/robot.glb");
+    array<Model@> trees = { Assets::model("shared:model/pine.glb"), Assets::model("shared:model/oak.glb") };
+    Model@ bush = Assets::model("shared:model/bush.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
+    Model@ house = Assets::model("shared:model/house.glb");
+    Model@ lantern = Assets::model("shared:model/lantern.glb");
+    Model@ well = Assets::model("shared:model/well.glb");
+    Model@ crystal = Assets::model("shared:model/crystal.glb");
+    Model@ mushroom = Assets::model("shared:model/mushroom.glb");
+    Model@ grass = Assets::model("shared:model/grass.glb");
 
     Entity@ hero;
     Entity@ camp;

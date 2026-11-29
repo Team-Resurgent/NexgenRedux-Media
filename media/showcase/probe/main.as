@@ -13,7 +13,7 @@ class Shape : Behaviour
 
 class ProbeScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     Vec2 at(640, 360);
     Vec2 lastMouse;
     float turn = 0;

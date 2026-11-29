@@ -6,9 +6,9 @@ const string Game = "nexgen arena";
 
 class ArenaScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Sound@ tick = Assets::sound("global:sound/pop.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Sound@ tick = Assets::sound("shared:sound/pop.wav");
     Room@ room = Room();
     Entity@ ship;
     array<Entity@> sparks;

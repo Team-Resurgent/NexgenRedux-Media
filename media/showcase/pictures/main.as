@@ -3,9 +3,9 @@
 
 class PicturesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 34);
-    Model@ robot = Assets::model("global:model/robot.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 34);
+    Model@ robot = Assets::model("shared:model/robot.glb");
     Texture@ map = Assets::picture(320, 320);
     Entity@ dancer;
     array<Entity@> walkers;

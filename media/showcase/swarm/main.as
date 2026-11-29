@@ -3,7 +3,7 @@
 class SwarmScreen : Screen
 {
     Texture@ fish = Assets::texture("asset:fish.png");
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     array<Entity@> all;
     bool collide = true;
     uint touched = 0;

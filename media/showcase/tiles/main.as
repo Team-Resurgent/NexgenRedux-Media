@@ -3,8 +3,8 @@
 
 class TilesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ small = Assets::font("global:freesans.sfn", 18);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ small = Assets::font("engine:freesans.sfn", 18);
     int cx = 10, cy = 10;       // the brush, in tiles of the painted map
     float t = 0;
 

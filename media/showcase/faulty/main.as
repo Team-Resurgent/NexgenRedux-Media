@@ -2,7 +2,7 @@
 
 class FaultyScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 30);
+    Font@ font = Assets::font("engine:freesans.sfn", 30);
     array<string> faults = { "Divide by zero", "Run for ever", "Use something that isn't there", "Read past the end of a list" };
     uint chosen = 0;
 

@@ -5,8 +5,8 @@ const int Gates = 30;
 const float Between = 62;
 const float Sea = 11.5f;       // how high the ponds stand
 
-Sound@ chime = Assets::sound("global:sound/gate.wav");
-Sound@ bump = Assets::sound("global:sound/hit.wav");
+Sound@ chime = Assets::sound("shared:sound/gate.wav");
+Sound@ bump = Assets::sound("shared:sound/hit.wav");
 
 // Where the way goes: along -z, from side to side.
 float wayX(float z) { return sin(z * 0.011f) * 34 + sin(z * 0.0047f + 1.3f) * 46 + sin(z * 0.023f + 0.4f) * 9; }
@@ -46,18 +46,18 @@ class Racer
 
 class SkimScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
-    Model@ skimmer = Assets::model("global:model/skimmer.glb");
-    Model@ gateModel = Assets::model("global:model/gate.glb");
-    Model@ pine = Assets::model("global:model/pine.glb");
-    Model@ oak = Assets::model("global:model/oak.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
-    Sound@ engine = Assets::sound("global:sound/engine.wav");
-    Sound@ rush = Assets::sound("global:sound/boost.wav");
-    Sound@ beep = Assets::sound("global:sound/move.wav");
-    Sound@ splash = Assets::sound("global:sound/splash.wav");
-    Sound@ music = Assets::sound("global:music/climb.ogg");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
+    Model@ skimmer = Assets::model("shared:model/skimmer.glb");
+    Model@ gateModel = Assets::model("shared:model/gate.glb");
+    Model@ pine = Assets::model("shared:model/pine.glb");
+    Model@ oak = Assets::model("shared:model/oak.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
+    Sound@ engine = Assets::sound("shared:sound/engine.wav");
+    Sound@ rush = Assets::sound("shared:sound/boost.wav");
+    Sound@ beep = Assets::sound("shared:sound/move.wav");
+    Sound@ splash = Assets::sound("shared:sound/splash.wav");
+    Sound@ music = Assets::sound("shared:music/climb.ogg");
     array<Racer@> racers;
     array<Entity@> gates;
     float clock = -3.5f;

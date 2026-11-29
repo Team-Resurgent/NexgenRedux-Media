@@ -3,7 +3,7 @@
 
 class OrreryScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     array<Entity@> arms;
     array<float> speeds;
     Entity@ sun;

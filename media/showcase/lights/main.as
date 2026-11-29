@@ -3,7 +3,7 @@
 
 class LightsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     Entity@ hero;
     array<Entity@> torches;
     array<Entity@> crates;

@@ -6,10 +6,10 @@ const uint down = 54;
 
 class LifeScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 20);
-    Font@ big = Assets::font("global:freesans.sfn", 30);
-    Sound@ click = Assets::sound("global:sound/accept.wav");
-    Sound@ shutter = Assets::sound("global:sound/case.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 20);
+    Font@ big = Assets::font("engine:freesans.sfn", 30);
+    Sound@ click = Assets::sound("shared:sound/accept.wav");
+    Sound@ shutter = Assets::sound("shared:sound/case.wav");
     Pixels@ picture = Pixels(across, down, Color(0.03f, 0.04f, 0.07f));
     array<uint8>@ cells = array<uint8>(across * down);
     array<uint8>@ next = array<uint8>(across * down);

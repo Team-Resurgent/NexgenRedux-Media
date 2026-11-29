@@ -11,8 +11,8 @@ class Spark
 
 class MemoryScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
     array<Spark@> sparks;
     array<float> history(240);
     uint at = 0;

@@ -32,15 +32,15 @@ const float CardHigh = 150;
 
 class HomeScreen : Screen
 {
-    Font@ huge = Assets::font("global:freesans.sfn", 46);
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ small = Assets::font("global:freesans.sfn", 19);
-    Font@ tiny = Assets::font("global:freesans.sfn", 16);
-    Sound@ move = Assets::sound("global:sound/move.wav");
-    Sound@ yes = Assets::sound("global:sound/accept.wav");
-    Sound@ back = Assets::sound("global:sound/back.wav");
-    Sound@ whoosh = Assets::sound("global:sound/whoosh.wav");
-    Texture@ avatar = Assets::texture("global:picture/avatar.png");
+    Font@ huge = Assets::font("engine:freesans.sfn", 46);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ small = Assets::font("engine:freesans.sfn", 19);
+    Font@ tiny = Assets::font("engine:freesans.sfn", 16);
+    Sound@ move = Assets::sound("shared:sound/move.wav");
+    Sound@ yes = Assets::sound("shared:sound/accept.wav");
+    Sound@ back = Assets::sound("shared:sound/back.wav");
+    Sound@ whoosh = Assets::sound("shared:sound/whoosh.wav");
+    Texture@ avatar = Assets::texture("shared:picture/avatar.png");
     array<string> ids = { "explore", "lens", "moves", "blocks", "forest", "water", "skim", "topple", "quest", "guards", "machines", "curves", "shooter", "mist", "lights", "solids", "platformer", "cracktro" };
     array<Tile@> tiles;
     array<Card@> cards;
@@ -70,7 +70,7 @@ class HomeScreen : Screen
             t.title = ids[i];
             if (t.title[0] >= 97 && t.title[0] <= 122) t.title[0] = t.title[0] - 32;
             t.kind = "Demo";
-            @t.art = Assets::texture("global:picture/demos/" + ids[i] + ".jpg");
+            @t.art = Assets::texture("shared:picture/demos/" + ids[i] + ".jpg");
             for (uint s = 0; s < Screens::count; s++)
                 if (Screens::id(s) == ids[i])
                 {

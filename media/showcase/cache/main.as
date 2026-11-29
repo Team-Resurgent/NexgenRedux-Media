@@ -2,8 +2,8 @@
 
 class CacheScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 54);
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 54);
     Texture@ held;
     uint asked = 0;
     float t = 0;
@@ -14,7 +14,7 @@ class CacheScreen : Screen
         // Asking again is free: the same image comes back without reading a file.
         for (int i = 0; i < 10; i++)
         {
-            Font@ again = Assets::font("global:freesans.sfn", 26);
+            Font@ again = Assets::font("engine:freesans.sfn", 26);
             asked++;
         }
         if (Input::pressed("accept"))

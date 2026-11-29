@@ -4,12 +4,12 @@
 
 class BlocksScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ small = Assets::font("global:freesans.sfn", 16);
-    Sound@ dig = Assets::sound("global:sound/hit.wav");
-    Sound@ put = Assets::sound("global:sound/pop.wav");
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
-    Sound@ jump = Assets::sound("global:sound/whoosh.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ small = Assets::font("engine:freesans.sfn", 16);
+    Sound@ dig = Assets::sound("shared:sound/hit.wav");
+    Sound@ put = Assets::sound("shared:sound/pop.wav");
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
+    Sound@ jump = Assets::sound("shared:sound/whoosh.wav");
     array<uint> kinds = { 1, 2, 3, 4, 5, 6, 7, 9, 11 };
     array<string> names = { "Grass", "Earth", "Stone", "Sand", "Wood", "Leaves", "Brick", "Planks", "Gold" };
     Entity@ hero;

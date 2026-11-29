@@ -4,8 +4,8 @@
 
 class MovesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Model@ robot = Assets::model("global:model/robot.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Model@ robot = Assets::model("shared:model/robot.glb");
     Entity@ mixer;
     Entity@ strider;
     Entity@ waver;
@@ -49,7 +49,7 @@ class MovesScreen : Screen
         ball.shadow = false;
         ball.light(Color(1, 0.6f, 0.3f), 5);
         // Heard from where it is, and bent by how fast it comes and goes: a little more than life, to be plain.
-        ball.sound(Assets::sound("global:sound/engine.wav"), 0.6f, 30, true);
+        ball.sound(Assets::sound("shared:sound/engine.wav"), 0.6f, 30, true);
         Space::doppler = 2.5f;
     }
 

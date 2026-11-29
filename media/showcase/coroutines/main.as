@@ -19,11 +19,11 @@ class Actor
 
 class CoroutinesScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ small = Assets::font("global:freesans.sfn", 20);
-    Sound@ talk = Assets::sound("global:sound/move.wav");
-    Sound@ hop = Assets::sound("global:sound/pop.wav");
-    Sound@ bell = Assets::sound("global:sound/bell.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ small = Assets::font("engine:freesans.sfn", 20);
+    Sound@ talk = Assets::sound("shared:sound/move.wav");
+    Sound@ hop = Assets::sound("shared:sound/pop.wav");
+    Sound@ bell = Assets::sound("shared:sound/bell.wav");
     Actor@ red = Actor("Ember", -100, Color(0.95f, 0.4f, 0.3f));
     Actor@ blue = Actor("Tide", 1380, Color(0.35f, 0.6f, 1));
     Tween sun(0);

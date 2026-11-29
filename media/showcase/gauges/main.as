@@ -2,8 +2,8 @@
 
 class GaugesScreen : Screen
 {
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Font@ small = Assets::font("global:freesans.sfn", 20);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Font@ small = Assets::font("engine:freesans.sfn", 20);
     array<float> history(120);
     uint at = 0;
     float t = 0;

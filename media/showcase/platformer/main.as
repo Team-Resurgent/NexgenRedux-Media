@@ -114,19 +114,19 @@ class Spin : Behaviour
 
 class PlatformerScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
-    Sound@ jump = Assets::sound("global:sound/whoosh.wav");
-    Sound@ coin = Assets::sound("global:sound/coin.wav");
-    Sound@ stomp = Assets::sound("global:sound/hit.wav");
-    Sound@ lose = Assets::sound("global:sound/lose.wav");
-    Sound@ win = Assets::sound("global:sound/win.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
+    Sound@ jump = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ coin = Assets::sound("shared:sound/coin.wav");
+    Sound@ stomp = Assets::sound("shared:sound/hit.wav");
+    Sound@ lose = Assets::sound("shared:sound/lose.wav");
+    Sound@ win = Assets::sound("shared:sound/win.wav");
     int coins = 0;
     bool done = false;
     float t = 0;
     Vec2 camera;
 
-    Sound@ music = Assets::sound("global:music/chip.ogg");
+    Sound@ music = Assets::sound("shared:music/chip.ogg");
 
     void onEnter()
     {

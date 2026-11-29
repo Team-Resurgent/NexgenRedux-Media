@@ -3,9 +3,9 @@
 
 class TumbleScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Sound@ throwing = Assets::sound("global:sound/whoosh.wav");
-    Sound@ hit = Assets::sound("global:sound/wall.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Sound@ throwing = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ hit = Assets::sound("shared:sound/wall.wav");
     Vec2 aim(0, 0.12f);
     float around = 0;
     int kind = 0;

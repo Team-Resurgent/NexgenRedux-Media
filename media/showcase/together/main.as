@@ -12,9 +12,9 @@ class Stroke
 
 class TogetherScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 44);
-    Sound@ tick = Assets::sound("global:sound/pop.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 44);
+    Sound@ tick = Assets::sound("shared:sound/pop.wav");
     Room@ room = Room();
     array<Stroke@> strokes;
     array<Vec2> pens(8);

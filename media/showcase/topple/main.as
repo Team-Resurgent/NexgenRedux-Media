@@ -3,8 +3,8 @@
 
 class ToppleScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Model@ robot = Assets::model("global:model/robot.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Model@ robot = Assets::model("shared:model/robot.glb");
     array<Entity@> robots;
     array<float> down;
     array<string> doing = { "idle", "wave", "dance", "idle", "run" };

@@ -10,15 +10,15 @@ class Star
 
 class RallyScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 60);
-    Sound@ hit = Assets::sound("global:sound/hit.wav");
-    Sound@ wall = Assets::sound("global:sound/wall.wav");
-    Sound@ coin = Assets::sound("global:sound/coin.wav");
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
-    Sound@ whoosh = Assets::sound("global:sound/whoosh.wav");
-    Sound@ win = Assets::sound("global:sound/win.wav");
-    Sound@ lose = Assets::sound("global:sound/lose.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 60);
+    Sound@ hit = Assets::sound("shared:sound/hit.wav");
+    Sound@ wall = Assets::sound("shared:sound/wall.wav");
+    Sound@ coin = Assets::sound("shared:sound/coin.wav");
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
+    Sound@ whoosh = Assets::sound("shared:sound/whoosh.wav");
+    Sound@ win = Assets::sound("shared:sound/win.wav");
+    Sound@ lose = Assets::sound("shared:sound/lose.wav");
 
     Vec2 ball, speed;
     float spin = 0;

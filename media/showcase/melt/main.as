@@ -3,7 +3,7 @@
 
 class MeltScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
     float around = 0;
     int kind = 0;
     array<string> kinds = { "Melting", "Cut and kept", "Again and again" };

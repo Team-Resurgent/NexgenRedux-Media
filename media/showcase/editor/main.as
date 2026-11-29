@@ -1,4 +1,4 @@
-#include "global:scene.as"
+#include "engine:scene.as"
 
 // A scene editor, written as any screen is. What it makes is a file that Space::load reads.
 
@@ -35,7 +35,7 @@ class Thing
 
 class EditorScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 20);
+    Font@ font = Assets::font("engine:freesans.sfn", 20);
     string file = "asset:scene.json";
     array<Kind@> kinds = {
         Kind("Platforms", "Platform", "model", "platform", Vec3(-2, 0, -2), Vec3(2, 0.53f, 2), 1),
@@ -85,9 +85,9 @@ class EditorScreen : Screen
         Kind("Shapes", "Capsule", "shape", "capsule", Vec3(-0.5f, -1, -0.5f), Vec3(0.5f, 1, 0.5f), 3),
         Kind("Others", "Robot", "model", "robot", Vec3(-0.5f, 0, -0.3f), Vec3(0.5f, 2.1f, 0.3f), 3),
         Kind("Others", "Skimmer", "model", "skimmer", Vec3(-1.5f, -0.3f, -1.8f), Vec3(1.5f, 0.9f, 2), 1),
-        Kind("Others", "Waves", "sound", "global:sound/waves.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
-        Kind("Others", "Fire", "sound", "global:sound/fire.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
-        Kind("Others", "Engine", "sound", "global:sound/engine.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
+        Kind("Others", "Waves", "sound", "shared:sound/waves.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
+        Kind("Others", "Fire", "sound", "shared:sound/fire.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
+        Kind("Others", "Engine", "sound", "shared:sound/engine.wav", Vec3(-0.4f, -0.4f, -0.4f), Vec3(0.4f, 0.4f, 0.4f)),
         Kind("Logic", "Way out", "way", "", Vec3(-0.5f, 0, -0.5f), Vec3(0.5f, 1, 0.5f)),
         Kind("Logic", "Arrival", "arrival", "", Vec3(-0.4f, 0, -0.4f), Vec3(0.4f, 1.6f, 0.4f)),
         Kind("Logic", "Trigger", "trigger", "", Vec3(-0.5f, 0, -0.5f), Vec3(0.5f, 1, 0.5f)),
@@ -243,14 +243,14 @@ class EditorScreen : Screen
         {
             Kind@ k = kinds[i];
             bool model = k.key == "model" || k.key == "moving" || k.key == "lift";
-            models.insertLast(model ? Assets::model("global:model/" + k.name + ".glb") : null);
+            models.insertLast(model ? Assets::model("shared:model/" + k.name + ".glb") : null);
             giveExits(k);
         }
-        @carModel = Assets::model("global:model/skimmer.glb");
-        @heroModel = Assets::model("global:model/robot.glb");
-        @splash = Assets::sound("global:sound/splash.wav");
-            @hop = Assets::sound("global:sound/whoosh.wav");
-        @bang = Assets::sound("global:sound/hit.wav");
+        @carModel = Assets::model("shared:model/skimmer.glb");
+        @heroModel = Assets::model("shared:model/robot.glb");
+        @splash = Assets::sound("shared:sound/splash.wav");
+            @hop = Assets::sound("shared:sound/whoosh.wav");
+        @bang = Assets::sound("shared:sound/hit.wav");
         builtIn = kinds.length();
         most = App::freeKilobytes > 0 && App::freeKilobytes < 64000 ? 12 : 40;
     }
@@ -529,7 +529,7 @@ class EditorScreen : Screen
 
     void findOwn()
     {
-        array<string> folders = { "asset:model/", "asset:picture/", "asset:sound/", "global:picture/", "own:" };
+        array<string> folders = { "asset:model/", "asset:picture/", "asset:sound/", "shared:picture/", "own:" };
         for (uint f = 0; f < folders.length(); f++)
         {
             array<string>@ files = Assets::list(folders[f]);
@@ -754,7 +754,7 @@ class EditorScreen : Screen
         animationChoice.chosen = playing_ < 0 ? 0 : playing_;
     }
 
-    // Someone who moves by themselves in a game, as global:ai.as has it; in Play, they look for whoever plays.
+    // Someone who moves by themselves in a game, as engine:ai.as has it; in Play, they look for whoever plays.
     Widget@ roleRow, roleChoice, routeField;
     array<string> roleNames = { "No", "Guard", "Patrol", "Wander", "Chase", "Flee", "Follow" };
     array<string> roleKeys = { "", "guard", "patrol", "wander", "chase", "flee", "follow" };
@@ -1136,7 +1136,7 @@ class EditorScreen : Screen
         for (uint i = 0; i < kinds.length(); i++)
         {
             Kind@ k = kinds[i];
-            bool same = k.key == "own" ? model == k.name : k.key == "model" ? model == "global:model/" + k.name + ".glb" : k.key == "sound" ? sound == k.name && sound != ""
+            bool same = k.key == "own" ? model == k.name : k.key == "model" ? model == "shared:model/" + k.name + ".glb" : k.key == "sound" ? sound == k.name && sound != ""
                 : k.key == "shape" ? shape == k.name : k.key == "water" ? j["pool"].flag() : k.key == "way" ? j.has("to") : k.key == "arrival" ? j.has("arrival") : k.key == "waypoint" ? j.has("waypoint") : k.key == "trigger" && j.has("trigger");
             if (same)
                 return k;
@@ -1939,7 +1939,7 @@ class EditorScreen : Screen
         bool cave = k.group == "Caves";
         float y = built ? 0.0f : k.key == "own" ? -k.low.y * k.size : k.key == "shape" ? -k.low.y : 1.5f;
         if (built)
-            j.set("model", "global:model/" + k.name + ".glb");
+            j.set("model", "shared:model/" + k.name + ".glb");
         else if (k.key == "own")
         {
             j.set("model", k.name);

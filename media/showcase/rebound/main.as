@@ -2,12 +2,12 @@
 
 class ReboundScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
-    Sound@ bat = Assets::sound("global:sound/hit.wav");
-    Sound@ wall = Assets::sound("global:sound/wall.wav");
-    Sound@ point = Assets::sound("global:sound/win.wav");
-    Sound@ miss = Assets::sound("global:sound/lose.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
+    Sound@ bat = Assets::sound("shared:sound/hit.wav");
+    Sound@ wall = Assets::sound("shared:sound/wall.wav");
+    Sound@ point = Assets::sound("shared:sound/win.wav");
+    Sound@ miss = Assets::sound("shared:sound/lose.wav");
 
     // Half the width, height and length of the tunnel.
     Vec3 room(4, 2.6f, 11);

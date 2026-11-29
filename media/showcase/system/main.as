@@ -3,8 +3,8 @@
 
 class SystemScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 34);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 34);
     array<string> actions = { "Full-screen", "Wait for the refresh", "Copy the time", "Paste", "A message", "A question", "Open the docs", "Change the title" };
     uint chosen = 0;
     string pasted = "(nothing yet)";

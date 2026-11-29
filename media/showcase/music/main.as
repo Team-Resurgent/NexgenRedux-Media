@@ -3,8 +3,8 @@
 
 class MusicScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 46);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 46);
     array<string> titles = { "Night Shift", "Slow Light" };
     array<Sound@> tunes = { Assets::sound("asset:tune.ogg"), Assets::sound("asset:ambient.ogg") };
     Playlist@ list = Playlist();

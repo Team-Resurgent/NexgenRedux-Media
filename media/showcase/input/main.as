@@ -2,8 +2,8 @@
 
 class InputScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ small = Assets::font("global:freesans.sfn", 18);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ small = Assets::font("engine:freesans.sfn", 18);
     array<string> actions = { "up", "down", "left", "right", "accept", "cancel", "fire", "alternate" };
     array<string> buttons = { "Up", "Down", "Left", "Right", "Start", "Back", "LS", "RS", "A", "B", "X", "Y", "LB", "RB" };
     array<float> glow(8);

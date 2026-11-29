@@ -1,17 +1,17 @@
 // Take the gem without being caught. The scene file says who guards, who patrols which route, who runs away and who
-// follows; global:ai.as moves them, as the level's crowd: they see what is in front of them and not behind a wall, hear running, chase,
+// follows; engine:ai.as moves them, as the level's crowd: they see what is in front of them and not behind a wall, hear running, chase,
 // search where you were last seen, and go back to what they were doing. Ways round the houses come from
 // Space::navigate, which the level works out when it is made.
-#include "global:scene.as"
+#include "engine:scene.as"
 
 class GuardsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 48);
-    Sound@ chime = Assets::sound("global:sound/coin.wav");
-    Sound@ alarm = Assets::sound("global:sound/gate.wav");
-    Sound@ step = Assets::sound("global:sound/step.wav");
-    Model@ robot = Assets::model("global:model/robot.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 48);
+    Sound@ chime = Assets::sound("shared:sound/coin.wav");
+    Sound@ alarm = Assets::sound("shared:sound/gate.wav");
+    Sound@ step = Assets::sound("shared:sound/step.wav");
+    Model@ robot = Assets::model("shared:model/robot.glb");
 
     Level level;
     Entity@ hero;

@@ -2,8 +2,8 @@
 
 class TweensScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 34);
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 34);
     array<string> names = { "Linear", "Smooth", "In", "Out", "Bounce", "Overshoot", "Elastic" };
     array<Ease> kinds = { EaseLinear, EaseSmooth, EaseIn, EaseOut, EaseBounce, EaseOvershoot, EaseElastic };
     array<Tween> balls(7);

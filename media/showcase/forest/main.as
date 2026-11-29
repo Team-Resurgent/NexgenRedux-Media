@@ -2,9 +2,9 @@
 
 class ForestScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Model@ pine = Assets::model("global:model/pine.glb");
-    Model@ oak = Assets::model("global:model/oak.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Model@ pine = Assets::model("shared:model/pine.glb");
+    Model@ oak = Assets::model("shared:model/oak.glb");
     Vec3 eye(0, 14, 60);
     float yaw = 0;
     float speed = 12;

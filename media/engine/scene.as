@@ -1,4 +1,4 @@
-// Loads what the scene editor makes, for any screen: #include "global:scene.as"
+// Loads what the scene editor makes, for any screen: #include "engine:scene.as"
 //
 //     Level level;
 //     level.load("asset:village.json");
@@ -7,7 +7,7 @@
 // A thing with a name can be found, shown, hidden and switched on and off. Triggers do what the editor says, and tell the
 // screen too, through onTouch. Ways out lead to another scene, to the arrival of a name there. Things with a role move by
 // themselves, as ai.as has it: they see, chase and catch whoever update() is given, and tell the screen through onAgent.
-#include "global:ai.as"
+#include "engine:ai.as"
 
 funcdef void LevelTouch(const string &in name, Entity@ who);
 funcdef void LevelAgent(const string &in name, const string &in what);
@@ -157,9 +157,9 @@ class Level
     int ground = 1, across = 1, hour = 0;
     bool endless = false;
     Texture@ skyPicture;
-    Model@ capModel = Assets::model("global:model/cave-cap.glb");
-    Font@ hudFont = Assets::font("global:freesans.sfn", 22);
-    Font@ hudBig = Assets::font("global:freesans.sfn", 34);
+    Model@ capModel = Assets::model("shared:model/cave-cap.glb");
+    Font@ hudFont = Assets::font("engine:freesans.sfn", 22);
+    Font@ hudBig = Assets::font("engine:freesans.sfn", 34);
     string message;
     float messageFor = 0;
 
@@ -327,7 +327,7 @@ class Level
         // Grass near the camera, and far trees as pictures of themselves; less of both where memory is short.
         bool small = App::freeKilobytes > 0 && App::freeKilobytes < 64000;
         float grass = float(all["grass"].number());
-        Space::grass(grass > 0 ? Assets::model("global:model/grass.glb") : null, grass * (small ? 0.25f : 1.0f), small ? 16 : 36);
+        Space::grass(grass > 0 ? Assets::model("shared:model/grass.glb") : null, grass * (small ? 0.25f : 1.0f), small ? 16 : 36);
         Space::impostors = small ? 45 : 75;
         Space::restoreLand(all["land"].text());
     }
@@ -694,7 +694,7 @@ class Level
             switchOn(target, false);
         else if (does == "sound")
         {
-            Sound@ s = Assets::sound(j["noise"].text("global:sound/bell.wav"));
+            Sound@ s = Assets::sound(j["noise"].text("shared:sound/bell.wav"));
             s.playAt(placeOf(j), 1, 30);
         }
         if (j["message"].text() != "")

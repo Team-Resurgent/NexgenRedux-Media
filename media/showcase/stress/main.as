@@ -3,7 +3,7 @@
 class StressScreen : Screen
 {
     Texture@ sprite = Assets::texture("asset:FishShip.png");
-    Font@ font = Assets::font("global:freesans.sfn", 24);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
     array<float> x, y, vx, vy;
     uint count = 0;
     float t = 0;

@@ -5,13 +5,13 @@ const int Tall = 15;
 
 class SpireScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Font@ big = Assets::font("global:freesans.sfn", 56);
-    Sound@ thud = Assets::sound("global:sound/wall.wav");
-    Sound@ turnSound = Assets::sound("global:sound/move.wav");
-    Sound@ clearSound = Assets::sound("global:sound/win.wav");
-    Sound@ lost = Assets::sound("global:sound/lose.wav");
-    Sound@ music = Assets::sound("global:music/climb.ogg");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Font@ big = Assets::font("engine:freesans.sfn", 56);
+    Sound@ thud = Assets::sound("shared:sound/wall.wav");
+    Sound@ turnSound = Assets::sound("shared:sound/move.wav");
+    Sound@ clearSound = Assets::sound("shared:sound/win.wav");
+    Sound@ lost = Assets::sound("shared:sound/lose.wav");
+    Sound@ music = Assets::sound("shared:music/climb.ogg");
 
     // Each shape as places, across and up: two to five blocks.
     array<array<Vec2>> shapes = {

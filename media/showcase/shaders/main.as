@@ -3,16 +3,16 @@
 
 class ShadersScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 36);
-    Model@ robot = Assets::model("global:model/robot.glb");
-    Model@ rock = Assets::model("global:model/rock.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 36);
+    Model@ robot = Assets::model("shared:model/robot.glb");
+    Model@ rock = Assets::model("shared:model/rock.glb");
     array<string> pictureNames = { "nothing", "grade", "ink", "tube", "pixels", "ripple", "glitch" };
     array<string> surfaceNames = { "nothing", "hologram", "dissolve", "lava" };
     array<Effect@> pictures;
     array<Effect@> surfaces;
-    Effect@ flag = Assets::effect("global:effect/flag.fx");
-    Effect@ lava = Assets::effect("global:effect/lava.fx");
+    Effect@ flag = Assets::effect("shared:effect/flag.fx");
+    Effect@ lava = Assets::effect("shared:effect/lava.fx");
     uint picture = 0, surface = 0;
     bool spill = true;
     Entity@ hero;
@@ -21,9 +21,9 @@ class ShadersScreen : Screen
     ShadersScreen()
     {
         for (uint i = 1; i < pictureNames.length(); i++)
-            pictures.insertLast(Assets::effect("global:effect/" + pictureNames[i] + ".fx"));
+            pictures.insertLast(Assets::effect("shared:effect/" + pictureNames[i] + ".fx"));
         for (uint i = 1; i < surfaceNames.length(); i++)
-            surfaces.insertLast(Assets::effect("global:effect/" + surfaceNames[i] + ".fx"));
+            surfaces.insertLast(Assets::effect("shared:effect/" + surfaceNames[i] + ".fx"));
     }
 
     void onEnter()

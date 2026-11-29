@@ -2,9 +2,9 @@
 
 class PhysicsScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Sound@ pop = Assets::sound("global:sound/pop.wav");
-    Sound@ boom = Assets::sound("global:sound/boom.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Sound@ pop = Assets::sound("shared:sound/pop.wav");
+    Sound@ boom = Assets::sound("shared:sound/boom.wav");
     Vec2 cursor(640, 180);
     Vec2 lastMouse;
     Entity@ ball;

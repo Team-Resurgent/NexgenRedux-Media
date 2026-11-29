@@ -40,7 +40,7 @@ class InventoryScreen : Screen
     {
         for (uint i = 0; i < items.length(); i++)
         {
-            models.insertLast(Assets::model("global:model/" + items[i].model + ".glb"));
+            models.insertLast(Assets::model("shared:model/" + items[i].model + ".glb"));
             worn.insertLast(false);
         }
     }

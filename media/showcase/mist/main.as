@@ -3,10 +3,10 @@
 
 class MistScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 26);
-    Model@ pine = Assets::model("global:model/pine.glb");
-    Model@ oak = Assets::model("global:model/oak.glb");
-    Model@ campfire = Assets::model("global:model/campfire.glb");
+    Font@ font = Assets::font("engine:freesans.sfn", 26);
+    Model@ pine = Assets::model("shared:model/pine.glb");
+    Model@ oak = Assets::model("shared:model/oak.glb");
+    Model@ campfire = Assets::model("shared:model/campfire.glb");
     float t = 0;
     Vec3 fire;
 

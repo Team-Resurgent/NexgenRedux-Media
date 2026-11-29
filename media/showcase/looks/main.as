@@ -3,8 +3,8 @@
 
 class LooksScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 54);
+    Font@ font = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 54);
     array<string> presets = { "warm", "cold", "faded", "noir", "sepia", "dusk", "vivid", "bleach", "night" };
     array<string> names = { "Warm", "Cold", "Faded", "Noir", "Sepia", "Dusk", "Vivid", "Bleach bypass", "Night" };
     Look@ look = Look();
@@ -26,7 +26,7 @@ class LooksScreen : Screen
         Space::fog(Color(0.75f, 0.86f, 0.94f), 90, 220);
         Space::sun(Vec3(0.5f, 0.6f, 0.3f), Color(1, 0.94f, 0.82f));
         if (App::platform != "Original Xbox")
-            Space::grass(Assets::model("global:model/grass.glb"), 1.5f, 24);
+            Space::grass(Assets::model("shared:model/grass.glb"), 1.5f, 24);
 
         // Somewhere on the shore, a little above the sea.
         middle = Vec3(0, 3, 0);

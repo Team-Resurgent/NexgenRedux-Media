@@ -2,9 +2,9 @@
 
 class GalleryScreen : Screen
 {
-    Font@ font = Assets::font("global:freesans.sfn", 22);
-    Font@ big = Assets::font("global:freesans.sfn", 40);
-    Sound@ click = Assets::sound("global:sound/move.wav");
+    Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ big = Assets::font("engine:freesans.sfn", 40);
+    Sound@ click = Assets::sound("shared:sound/move.wav");
     array<string> names = { "robot", "house", "well", "lantern", "pine", "oak", "bush", "rock", "crystal", "mushroom" };
     array<Model@> models;
     uint chosen = 0;
@@ -16,7 +16,7 @@ class GalleryScreen : Screen
     GalleryScreen()
     {
         for (uint i = 0; i < names.length(); i++)
-            models.insertLast(Assets::model("global:model/" + names[i] + ".glb"));
+            models.insertLast(Assets::model("shared:model/" + names[i] + ".glb"));
     }
 
     void onEnter()

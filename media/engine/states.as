@@ -1,4 +1,4 @@
-// Animation states, as a graph: #include "global:states.as"
+// Animation states, as a graph: #include "engine:states.as"
 //
 // Each state plays one of a model's animations, looping or not; one that doesn't loop may say what comes after it
 // finishes. Links between states say how long the change takes, and whether to wait for the first to finish.

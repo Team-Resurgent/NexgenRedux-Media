@@ -3,8 +3,8 @@
 class TextScreen : Screen
 {
     array<Font@> sizes;
-    Font@ body = Assets::font("global:freesans.sfn", 24);
-    Font@ big = Assets::font("global:freesans.sfn", 64);
+    Font@ body = Assets::font("engine:freesans.sfn", 24);
+    Font@ big = Assets::font("engine:freesans.sfn", 64);
     float t = 0;
 
     string story = "Glyphs are drawn once into an atlas, so changing a line of text costs nothing but a few quads. "
@@ -18,7 +18,7 @@ class TextScreen : Screen
     {
         array<uint> points = { 14, 20, 28, 40, 56 };
         for (uint i = 0; i < points.length(); i++)
-            sizes.insertLast(Assets::font("global:freesans.sfn", points[i]));
+            sizes.insertLast(Assets::font("engine:freesans.sfn", points[i]));
     }
 
     void update(float dt) { t += dt; }
