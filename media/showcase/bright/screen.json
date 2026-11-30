@@ -1,0 +1,8 @@
+{
+  "title": "Bright Light",
+  "description": "Light brighter than white, brought back with a soft shoulder and spilling glow, and a quarter of a million particles on the GPU",
+  "category": "3D",
+  "order": 200,
+  "demo": "wait:4 accept wait:3 alternate wait:3",
+  "seconds": 12
+}

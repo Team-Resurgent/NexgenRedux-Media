@@ -1,0 +1,7 @@
+{
+  "particles": {
+    "fireflies": { "gpu": true, "most": 262144, "life": [6, 10], "speed": [0.4, 2], "size": [0.05, 0.02], "spread": 360, "radius": 10, "color": "#ffd070a0", "colorEnd": "#ff803000", "fadeIn": 0.2, "drag": 0.4, "turbulence": 1.6 },
+    "sparks": { "gpu": true, "most": 262144, "life": [1.5, 3.5], "speed": [3, 14], "size": [0.08, 0.02], "spread": 360, "color": "#a0e0ffff", "colorEnd": "#4060ff00", "gravity": 0.5, "drag": 0.8, "turbulence": 3 },
+    "mist": { "gpu": true, "most": 16384, "life": [6, 9], "speed": [0.1, 0.4], "size": [1.5, 3.5], "spread": 60, "radius": 9, "color": "#8090b018", "colorEnd": "#8090b000", "blend": "alpha", "fadeIn": 0.3, "turbulence": 0.3 }
+  }
+}
