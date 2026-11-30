@@ -1,0 +1,8 @@
+{
+  "title": "Materials",
+  "description": "glTF's metal, roughness, normal and glow maps, lit physically",
+  "category": "3D",
+  "order": 197,
+  "demo": "wait:5 accept wait:5",
+  "seconds": 12
+}
