@@ -1,0 +1,8 @@
+{
+  "title": "Spotlights",
+  "description": "Spotlights that sweep and cast shadows, many lights, sharp sun shadows",
+  "category": "3D",
+  "order": 198,
+  "demo": "wait:6 accept wait:5",
+  "seconds": 12
+}
