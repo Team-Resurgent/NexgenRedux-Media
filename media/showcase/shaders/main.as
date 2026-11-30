@@ -1,5 +1,6 @@
 // Shaders, written once and compiled for whichever GPU there is. Left and right change the picture's;
-// up and down the robot's. Where there are none, everything is drawn as it is.
+// up and down the robot's; the panels are drawn through one of their own. Where there are none, everything is drawn
+// as it is.
 
 class ShadersScreen : Screen
 {
@@ -13,6 +14,7 @@ class ShadersScreen : Screen
     array<Effect@> surfaces;
     Effect@ flag = Assets::effect("shared:effect/flag.fx");
     Effect@ lava = Assets::effect("shared:effect/lava.fx");
+    Effect@ shimmer = Assets::effect("shared:effect/shimmer.fx");
     uint picture = 0, surface = 0;
     bool spill = true;
     Entity@ hero;
@@ -127,11 +129,16 @@ class ShadersScreen : Screen
         bool shows = picture == 0 || c.effect(pictures[picture - 1]);
         bool worn = surface == 0 || surfaces[surface - 1].works;
         string no = "   (not on this GPU)";
-        c.roundRect(24, 22, 400, 108, 16, Color(0, 0, 0, 0.45f));
+        // The panels drawn through a shader of their own: a sheen sweeps across them.
+        shimmer.set(0, 0.5f);
+        bool sheen = c.useEffect(shimmer);
+        c.roundRect(24, 22, 400, 136, 16, Color(0, 0, 0, 0.45f));
+        c.roundRect(20, 660, c.width - 40, 42, 12, Color(0, 0, 0, 0.45f));
+        c.useEffect(null);
         c.text(font, "Over the picture: " + pictureNames[picture] + (shows ? "" : no), 44, 34);
         c.text(font, "On the robot: " + surfaceNames[surface] + (worn ? "" : no), 44, 62);
         c.text(font, "Bloom: " + (spill ? "on" : "off") + (blooms ? "" : no), 44, 90);
-        c.roundRect(20, 660, c.width - 40, 42, 12, Color(0, 0, 0, 0.45f));
+        c.text(font, "The panels: drawn through shimmer" + (sheen ? "" : no), 44, 118);
         c.text(font, "Left, right: the picture's     Up, down: the robot's     Accept: bloom", 40, 668);
     }
 }
