@@ -1,13 +1,14 @@
-// Blend modes, and a fire built from additive particles.
+// Every blend mode, over dark and light, and a fire built from additive particles.
 
 class Particle
 {
     float x, y, vx, vy, life, size;
 }
 
-class BlendScreen : Screen
+class Blending : Screen
 {
     Font@ font = Assets::font("engine:freesans.sfn", 22);
+    Font@ small = Assets::font("engine:freesans.sfn", 17);
     array<Particle> sparks(260);   // reused for ever, so nothing is allocated while it burns
     float t = 0;
 
@@ -44,17 +45,20 @@ class BlendScreen : Screen
         }
     }
 
+    // Three lights turning over a panel that is dark on the left and light on the right.
     void lights(Canvas@ c, float x, float y, Blend mode, const string &in label)
     {
+        c.rect(x - 60, y - 70, 60, 140, Color(0.12f, 0.12f, 0.14f));
+        c.rect(x, y - 70, 60, 140, Color(0.72f, 0.7f, 0.66f));
         c.push();
         c.blend = mode;
         for (int i = 0; i < 3; i++)
         {
             float a = t + float(i) * 2.0944f;
-            c.circle(x + cos(a) * 46, y + sin(a) * 46, 70, fade(hsv(float(i) / 3, 1, 0.9f), mode == BlendNone ? 1.0f : 0.75f));
+            c.circle(x + cos(a) * 20, y + sin(a) * 20, 32, fade(hsv(float(i) / 3, 1, 0.9f), mode == BlendNone ? 1.0f : 0.75f));
         }
         c.pop();
-        c.text(font, label, x, y + 140, White, AlignCenter);
+        c.text(small, label, x, y + 82, White, AlignCenter);
     }
 
     void draw(Canvas@ c)
@@ -64,9 +68,15 @@ class BlendScreen : Screen
         for (int i = 0; i < 16; i++)
             c.rect(float(i) * 80, 0, 40, 720, Color(1, 1, 1, 0.02f));
 
-        lights(c, 170, 190, BlendNone, "BlendNone");
-        lights(c, 470, 190, BlendAlpha, "BlendAlpha");
-        lights(c, 770, 190, BlendAdd, "BlendAdd");
+        lights(c, 120, 170, BlendNone, "None");
+        lights(c, 250, 170, BlendAlpha, "Alpha");
+        lights(c, 380, 170, BlendAdd, "Add");
+        lights(c, 510, 170, BlendMultiply, "Multiply");
+        lights(c, 640, 170, BlendScreen, "Screen");
+        lights(c, 770, 170, BlendSubtract, "Subtract");
+        lights(c, 900, 170, BlendLighten, "Lighten");
+        lights(c, 1030, 170, BlendDarken, "Darken");
+        lights(c, 1160, 170, BlendPremultiplied, "Premultiplied");
 
         // Fire.
         c.push();

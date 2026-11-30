@@ -1,6 +1,6 @@
 {
   "title": "Blending",
-  "description": "Additive light, alpha and a fire made of particles",
+  "description": "Every blend mode, alpha and a fire made of particles",
   "category": "Drawing",
   "order": 30
 }
