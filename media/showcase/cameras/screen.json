@@ -1,0 +1,8 @@
+{
+  "title": "Cameras",
+  "description": "Orbit, follow, first person, flying and isometric, with lines drawn in space",
+  "category": "3D",
+  "order": 211,
+  "demo": "wait:2 accept wait:2.5 accept wait:2 accept wait:1 up:1.5 accept wait:2.5 alternate wait:1 alternate accept wait:3",
+  "seconds": 19
+}
