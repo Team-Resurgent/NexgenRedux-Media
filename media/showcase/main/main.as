@@ -90,7 +90,7 @@ class MainScreen : Screen
         text.paragraph(Screens::description(screen), "small");
     }
 
-    // A category's heading: its name in bold, with a line in its colour on to the edge.
+    // A category's heading: its name in bold, and a line in its colour on to the edge.
     void heading(Canvas@ c, Widget@ w)
     {
         Vec2 p = w.place;
@@ -99,7 +99,6 @@ class MainScreen : Screen
         c.text(bold, headings[uint(w.tag)], p.x + 0.8f, y, White);
         float width = c.text(bold, headings[uint(w.tag)], p.x, y, White);
         c.rect(p.x + width + 18, y + 19, w.size.x - width - 18, 2, fade(color, 0.35f));
-        c.roundRect(p.x, y + 38, 44, 3, 1.5f, color);
     }
 
     void stripe(Canvas@ c, Widget@ w)
