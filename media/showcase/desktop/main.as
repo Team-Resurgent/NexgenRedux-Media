@@ -21,12 +21,13 @@ class DesktopScreen : Screen
         page.label("Try each", "section");
         Widget@ grid = page.grid(0, 16);
         grid.columnWidth = 250;
-        card(grid, "Open a file", "The system's dialog: the picture comes in as the player's own", Blue, WidgetEvent(this.open));
+        card(grid, "Open a file", "The system's dialog: it comes in as the player's own", Blue, WidgetEvent(this.open));
+        card(grid, "Open a folder", "Each file in it comes in as the player's own", Color(0.35f, 0.85f, 0.85f), WidgetEvent(this.openFolder));
         card(grid, "Save a file", "Written where the player chose, and nowhere else", Green, WidgetEvent(this.save));
         card(grid, "A notice", "Shown by the system, outside the window", Orange, WidgetEvent(this.notice));
         card(grid, "Speak", "The system's own voice", Purple, WidgetEvent(this.speak));
         card(grid, "Keep awake", "The screen stays on, for a film or a wait", Yellow, WidgetEvent(this.awake));
-        results[4].text = "Off";
+        results[5].text = "Off";
 
         page.label("This machine", "section");
         Widget@ info = page.grid(0, 16);
@@ -75,19 +76,28 @@ class DesktopScreen : Screen
         results[0].text = name == "" ? "Nothing was chosen" : name + (p !is null ? ", " + p.width + " by " + p.height : "");
     }
 
+    void openFolder(Widget@ w)
+    {
+        array<string>@ names = System::chooseFolder("Open a folder");
+        string first = "";
+        for (uint i = 0; i < names.length() && i < 3; i++)
+            first += (i > 0 ? ", " : ": ") + names[i].substr(4);
+        results[1].text = names.length() == 0 ? "Nothing was chosen, or it was empty" : names.length() + " files" + first + (names.length() > 3 ? "..." : "");
+    }
+
     void save(Widget@ w)
     {
         string name = System::chooseFile("Save a note", "txt", true, "note.txt");
-        results[1].text = name == "" ? "Nothing was chosen" : System::writeChosen("Written by Nexgen at " + System::clock() + "\n") ? "Saved as " + name : "It couldn't be written";
+        results[2].text = name == "" ? "Nothing was chosen" : System::writeChosen("Written by Nexgen at " + System::clock() + "\n") ? "Saved as " + name : "It couldn't be written";
     }
 
-    void notice(Widget@ w) { results[2].text = System::notify("Nexgen", "A notice from the Desktop screen") ? "Sent" : "There is no way to send one here"; }
-    void speak(Widget@ w) { results[3].text = System::say("Hello from Nexgen.") ? "Said aloud" : "There is no voice here"; }
+    void notice(Widget@ w) { results[3].text = System::notify("Nexgen", "A notice from the Desktop screen") ? "Sent" : "There is no way to send one here"; }
+    void speak(Widget@ w) { results[4].text = System::say("Hello from Nexgen.") ? "Said aloud" : "There is no voice here"; }
 
     void awake(Widget@ w)
     {
         System::keepAwake = !System::keepAwake;
-        results[4].text = System::keepAwake ? "On: the screen won't sleep" : "Off";
+        results[5].text = System::keepAwake ? "On: the screen won't sleep" : "Off";
     }
 
     void update(float dt)

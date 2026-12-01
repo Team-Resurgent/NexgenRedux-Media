@@ -5,6 +5,9 @@ class MainScreen : Screen
     Widget@ list;
     Widget@ status;
     array<uint> tiles;      // indices of the screens on offer, in their order
+    array<string> headings; // each category's heading, as it is written, and the category it is for
+    array<string> headingFor;
+    Font@ bold = Assets::font("engine:freesans.sfn", 30);
     Color accent(const string &in category)
     {
         if (category == "Drawing") return Blue;
@@ -54,7 +57,11 @@ class MainScreen : Screen
                 if (grid is null)
                 {
                     string name = categories[k] == "" ? "Other" : categories[k];
-                    list.label(name == "This machine" ? name + ": " + App::platform : name, "section");
+                    Widget@ heading = list.custom(WidgetDraw(this.heading));
+                    heading.height = k == 0 ? 44 : 66;      // room above each but the first
+                    heading.tag = int(headings.length());
+                    headings.insertLast(name == "This machine" ? name + ": " + App::platform : name);
+                    headingFor.insertLast(categories[k]);
                     @grid = list.grid(0, 16);
                     grid.columnWidth = 250;
                 }
@@ -81,6 +88,18 @@ class MainScreen : Screen
         text.grow = 1;
         text.label(Screens::title(screen), "tile");
         text.paragraph(Screens::description(screen), "small");
+    }
+
+    // A category's heading: its name in bold, with a line in its colour on to the edge.
+    void heading(Canvas@ c, Widget@ w)
+    {
+        Vec2 p = w.place;
+        float y = p.y + w.size.y - 40;
+        Color color = accent(headingFor[uint(w.tag)]);
+        c.text(bold, headings[uint(w.tag)], p.x + 0.8f, y, White);
+        float width = c.text(bold, headings[uint(w.tag)], p.x, y, White);
+        c.rect(p.x + width + 18, y + 19, w.size.x - width - 18, 2, fade(color, 0.35f));
+        c.roundRect(p.x, y + 38, 44, 3, 1.5f, color);
     }
 
     void stripe(Canvas@ c, Widget@ w)
