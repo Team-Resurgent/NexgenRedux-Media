@@ -17,6 +17,7 @@ class DesktopScreen : Screen
         machineAction(grid, "A notice", "Shown by the system, outside the window", Orange, WidgetEvent(this.notice), "notice");
         machineAction(grid, "Speak", "The system's own voice", Purple, WidgetEvent(this.speak), "spoke");
         machineAction(grid, "Keep awake", "The screen stays on, for a film or a wait", Yellow, WidgetEvent(this.awake), "awake");
+        machineAction(grid, "Trigger rumble", "A kick in each trigger, as an Xbox One pad has", Red, WidgetEvent(this.triggers), "triggers");
         machinePut("awake", "Off");
 
         @grid = machineSection(body, "This machine", White, 380);
@@ -58,6 +59,12 @@ class DesktopScreen : Screen
 
     void notice(Widget@ w) { machinePut("notice", System::notify("Nexgen", "A notice from the Desktop screen") ? "Sent" : "There is no way to send one here"); }
     void speak(Widget@ w) { machinePut("spoke", System::say("Hello from Nexgen.") ? "Said aloud" : "There is no voice here"); }
+
+    void triggers(Widget@ w)
+    {
+        Input::rumbleTriggers(0.8f, 0.8f, 0.4f);
+        machinePut("triggers", App::platform == "Windows UWP" || App::platform == "Xbox" ? "Sent to the triggers" : "Only on UWP and the Xbox One");
+    }
 
     void awake(Widget@ w)
     {
