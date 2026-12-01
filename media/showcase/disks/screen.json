@@ -1,7 +1,8 @@
 {
   "title": "Disks",
   "description": "The original Xbox's disk: partitions, FATX, drives",
-  "category": "Engine",
-  "order": 142,
+  "category": "This machine",
+  "platforms": "xboxog",
+  "order": 1,
   "seconds": 6
 }

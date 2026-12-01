@@ -1,8 +1,9 @@
 {
   "title": "Xbox 360",
   "description": "Players, pads, drives and the 360's own boxes",
-  "category": "Engine",
-  "order": 144,
+  "category": "This machine",
+  "platforms": "xbox360",
+  "order": 4,
   "demo": "wait:3 accept wait:3",
   "seconds": 7
 }

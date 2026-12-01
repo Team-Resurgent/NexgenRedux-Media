@@ -1,7 +1,8 @@
 {
   "title": "Console",
   "description": "The original Xbox: its revision, clocks and settings",
-  "category": "Engine",
-  "order": 143,
+  "category": "This machine",
+  "platforms": "xboxog",
+  "order": 2,
   "seconds": 6
 }

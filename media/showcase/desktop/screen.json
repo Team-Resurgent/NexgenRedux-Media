@@ -1,7 +1,8 @@
 {
   "title": "Desktop",
   "description": "File dialogs, notices, a voice and staying awake",
-  "category": "Engine",
-  "order": 145,
+  "category": "This machine",
+  "platforms": "desktop",
+  "order": 5,
   "seconds": 5
 }
