@@ -1,6 +1,6 @@
 {
   "title": "Xbox 360",
-  "description": "The Xbox 360's players, pads, drives and guide, and its own keyboard and message boxes",
+  "description": "Players, pads, drives and the 360's own boxes",
   "category": "Engine",
   "order": 144,
   "demo": "wait:3 accept wait:3",

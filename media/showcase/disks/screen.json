@@ -1,6 +1,6 @@
 {
   "title": "Disks",
-  "description": "The original Xbox's hard disk read as sectors: its partitions, their FATX, and the drives and memory units",
+  "description": "The original Xbox's disk: partitions, FATX, drives",
   "category": "Engine",
   "order": 142,
   "seconds": 6

@@ -1,6 +1,6 @@
 {
   "title": "Making Things",
-  "description": "Land from a picture drawn in pixels, a flag whose vertices wave, a robot posed by hand, and a sound kept as a WAV",
+  "description": "Land from pixels, a waving flag, a posed robot",
   "category": "3D",
   "order": 199,
   "demo": "wait:5 accept wait:4",

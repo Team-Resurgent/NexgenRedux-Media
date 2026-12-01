@@ -1,6 +1,6 @@
 {
   "title": "Desktop",
-  "description": "The system's own on a computer: its file dialogs, notices and voice, staying awake, the command line and pad batteries",
+  "description": "File dialogs, notices, a voice and staying awake",
   "category": "Engine",
   "order": 145,
   "seconds": 5
