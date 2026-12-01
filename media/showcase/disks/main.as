@@ -1,7 +1,7 @@
 // The original Xbox's hard disk, only read: its model and serial as the system has them, its partitions from its
 // table (or the usual ones), what FATX each says of itself, and the drives and memory units. Elsewhere, the same
 // read from a picture of a disk made here in memory, so the library can be seen on any machine.
-// Nothing here writes: engine:disk.as can, with Xbox::unsafe, and only that should be trusted with a real disk.
+// Nothing here writes: engine:disk.as can, and only what is sure of itself should do that to a real disk.
 
 #include "engine:disk.as"
 
@@ -103,6 +103,6 @@ class DisksScreen : Screen
         c.text(font, title, 40, 36);
         for (uint i = 0; i < lines.length(); i++)
             c.text(small, lines[i], 40, 96 + float(i) * 34, i == 0 ? Color(0.7f, 0.8f, 1) : White);
-        c.text(small, "Only read: writing, formatting and raw commands wait for Xbox::unsafe, and aren't used here.", 40, 660, Color(0.6f, 0.65f, 0.75f));
+        c.text(small, "Only read: nothing here writes, formats or sends a raw command.", 40, 660, Color(0.6f, 0.65f, 0.75f));
     }
 }

@@ -7,8 +7,8 @@
 //     ataStandby();                                       // spins it down
 //
 // Each command runs as one with Xbox::portSteps, with the disk's interrupt held off and its own turned off meanwhile,
-// so the system's driver neither comes between nor hears of it. Those here only read, or rest the disk, and set
-// Xbox::unsafe only while they run. ataCommand sends any other, and needs Xbox::unsafe: some lock a disk for good.
+// so the system's driver neither comes between nor hears of it. Those here only read, or rest the disk. ataCommand
+// sends any other, as it is given: some lock a disk for good.
 
 const uint kAtaData = 0x1F0;
 const uint kAtaFeatures = 0x1F1;    // the error, when read
@@ -41,9 +41,15 @@ void ataStep(array<uint>@ steps, PortStep step, uint port, uint value = 0, uint 
     steps.insertLast(mask);
 }
 
-// Sends one: the registers, then the command; a sector read back if it gives one. drive is 0 for the hard disk and
-// 1 for the DVD drive. Needs Xbox::unsafe.
+// Sends any: the registers, then the command; a sector read back if it gives one. drive is 0 for the hard disk and
+// 1 for the DVD drive. Some lock a disk for good, or worse: nothing is checked.
 AtaResult@ ataCommand(uint drive, uint command, uint features = 0, uint count = 0, uint lbaLow = 0, uint lbaMid = 0, uint lbaHigh = 0, bool readsSector = false)
+{
+    return ataRun(drive, command, features, count, lbaLow, lbaMid, lbaHigh, readsSector);
+}
+
+// The steps of one, as Xbox::portSteps runs them.
+AtaResult@ ataRun(uint drive, uint command, uint features, uint count, uint lbaLow, uint lbaMid, uint lbaHigh, bool readsSector)
 {
     AtaResult result;
     array<uint> steps;
@@ -90,14 +96,10 @@ AtaResult@ ataCommand(uint drive, uint command, uint features = 0, uint count = 
     return result;
 }
 
-// One that only reads, or rests the disk: Xbox::unsafe only while it runs.
+// One that only reads, or rests the disk: it needn't be asked for.
 AtaResult@ ataSafely(uint drive, uint command, uint features, uint count, uint lbaLow, uint lbaMid, uint lbaHigh, bool readsSector)
 {
-    bool was = Xbox::unsafe;
-    Xbox::unsafe = true;
-    AtaResult@ result = ataCommand(drive, command, features, count, lbaLow, lbaMid, lbaHigh, readsSector);
-    Xbox::unsafe = was;
-    return result;
+    return ataRun(drive, command, features, count, lbaLow, lbaMid, lbaHigh, readsSector);
 }
 
 // Text in IDENTIFY's words: two characters each, the first in the high byte.

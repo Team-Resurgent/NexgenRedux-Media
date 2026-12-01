@@ -12,8 +12,8 @@
 // On the console's own disk, xboxPartitions asks the system where each partition is, as its firmware set them up:
 // some firmware keeps a table at the disk's start ("****PARTINFO****"), and some decides by its own settings. On a
 // picture of a disk, a table at its start has up to 14 partitions, numbered as it has them; without one, the usual
-// seven: E, C, X, Y, Z, then F with the rest of the first 128 GB and G beyond. Writing a table (writeXboxPartitions) needs Xbox::unsafe on the
-// console, and after it the partitions are formatted with Xbox::format.
+// seven: E, C, X, Y, Z, then F with the rest of the first 128 GB and G beyond. Writing a table (writeXboxPartitions) changes where the
+// partitions are, so afterwards they are formatted with Xbox::format.
 
 // The usual places, in sectors of 512 bytes.
 const uint64 kXboxCacheX = 0x400;
@@ -171,8 +171,8 @@ string xboxPartitionTable(array<XboxPartition@>@ parts, bool secondDisk = false)
     return table;
 }
 
-// Writes the table at the start of the disk and a copy in its last sector. On the console it needs Xbox::unsafe, and
-// the partitions must then be dismounted and formatted.
+// Writes the table at the start of the disk and a copy in its last sector. On the console, the partitions must then be
+// dismounted and formatted.
 bool writeXboxPartitions(XboxDisk@ disk, array<XboxPartition@>@ parts, bool secondDisk = false)
 {
     if (disk.sectorSize != 512)
@@ -210,7 +210,7 @@ FatxInfo@ fatxInfo(XboxDisk@ disk, XboxPartition@ part)
 }
 
 // The system's formatter leaves a partition over 1 TB with no sectors a cluster: this puts it right, as its size
-// says it should be. Needs Xbox::unsafe on the console, and the partition dismounted.
+// says it should be. On the console, dismount the partition first.
 bool fatxPutRightClusters(XboxDisk@ disk, XboxPartition@ part, uint clusterBytes)
 {
     string head = disk.read(part.start);
