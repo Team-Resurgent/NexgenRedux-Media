@@ -36,7 +36,7 @@ class MainScreen : Screen
         Widget@ top = page.row();
         Widget@ names = top.column(2);
         names.grow = 1;
-        names.label("Nexgen", "title");
+        names.label("Nexgen Redux", "title");
         names.label("A showcase of the engine, " + App::version + ". Every tile is one script.", "small");
         @status = top.label("", "small");
         status.self = PlaceStart;
