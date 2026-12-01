@@ -1,5 +1,5 @@
-// The Xbox 360 as the system has it: who is signed in, their pictures, what pads are in, its drives, the guide, LZX,
-// a profile setting and the Kinect. Two cards open the system's own keyboard and message box, and say what came back.
+// The Xbox 360 as the system has it: who is signed in, their avatars (or pictures), what pads are in, its drives, the
+// guide, LZX, a profile setting, the Kinect and chat voice. Two cards open the system's own keyboard and message box.
 // Nothing is written. What can change is read again every second.
 
 #include "shared:machine.as"
@@ -10,6 +10,8 @@ class Xbox360Screen : Screen
     int waiting = 0;   // 1 the keyboard, 2 the message
     float refresh = 0;
     bool kinect = false;
+    bool voice = false;
+    uint heard = 0;   // bytes of player 1's voice sent back to this console, as another's would come
 
     void onEnter()
     {
@@ -74,6 +76,10 @@ class Xbox360Screen : Screen
         machineFact(card, "Y axis", "", invert.length() == 4 ? (invert[0] != 0 ? "inverted" : "as it is") : "no profile");
         @card = machineCard(grid, "Kinect", Purple);
         machineFact(card, "Bodies", "kinect");
+        @card = machineCard(grid, "Voice", Purple);
+        machineFact(card, "Headset", "headset");
+        machineFact(card, "Talking", "talking");
+        machineFact(card, "Heard back", "heard");
 
         machineFooter("A  press     Hold Back  menu");
         body.focus();
@@ -82,6 +88,10 @@ class Xbox360Screen : Screen
 
     void face(Canvas@ c, Widget@ w)
     {
+        // Their avatar's head, by the system's own renderer, drawn over the frame where it is; else their picture.
+        float k = float(Window::height) / 720.0f;
+        if (Xbox360::showAvatar(uint(w.tag), w.place.x * k, w.place.y * k, 48 * k, 48 * k, 1))
+            return;
         Texture@ t = pictures[uint(w.tag)];
         if (t !is null)
             c.image(t, w.place.x, w.place.y, 48, 48);
@@ -137,10 +147,23 @@ class Xbox360Screen : Screen
             kinect = Xbox360::startKinect();
         uint bodies = kinect ? Xbox360::readKinect() : 0;
         machinePut("kinect", !kinect ? "no Kinect" : bodies == 0 ? "nobody in view" : "following " + bodies);
+        if (!voice)
+            voice = Xbox360::startVoice();
+        machinePut("headset", !voice ? "no voice" : Xbox360::headset(0) ? "player 1 has one" : "none in");
+        machinePut("talking", Xbox360::talking(0) ? "player 1" : "nobody");
+        machinePut("heard", heard + " bytes");
     }
 
     void update(float dt)
     {
+        // What player 1 says comes back to this console as another's would, heard through the headset: a game sends
+        // voiceData over the network instead, with Xbox360::xuid, and the other console calls hearVoice.
+        if (voice)
+        {
+            string said = Xbox360::voiceData(0);
+            if (said.length() > 0 && Xbox360::hearVoice(Xbox360::xuid(0) ^ 1, said))
+                heard += said.length();
+        }
         refresh += dt;
         if (refresh > 1)
         {
