@@ -1,0 +1,7 @@
+{
+  "title": "Desktop",
+  "description": "The system's own on a computer: its file dialogs, notices and voice, staying awake, the command line and pad batteries",
+  "category": "Engine",
+  "order": 145,
+  "seconds": 5
+}
