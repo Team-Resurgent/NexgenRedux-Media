@@ -1,13 +1,12 @@
-// The Xbox 360 as the system has it: who is signed in, their pictures, what pads are in, its drives and the guide.
-// Accept shows its own keyboard, Alternate its own message box; what comes back is shown. Nothing is written.
+// The Xbox 360 as the system has it: who is signed in, their pictures, what pads are in, its drives, the guide, LZX,
+// a profile setting and the Kinect. Two cards open the system's own keyboard and message box, and say what came back.
+// Nothing is written. What can change is read again every second.
+
+#include "shared:machine.as"
 
 class Xbox360Screen : Screen
 {
-    Font@ font = Assets::font("engine:freesans.sfn", 22);
-    Font@ small = Assets::font("engine:freesans.sfn", 18);
-    array<string> lines;
     array<Texture@> pictures(4);
-    string said = "Accept: the system's keyboard   Alternate: its message box";
     int waiting = 0;   // 1 the keyboard, 2 the message
     float refresh = 0;
     bool kinect = false;
@@ -16,51 +15,128 @@ class Xbox360Screen : Screen
     {
         if (Xbox360::available)
             Xbox360::mount("hdd", "\\Device\\Harddisk0\\Partition1");
+        Widget@ body = machinePage("Xbox 360", "This Xbox 360: its players, pads, drives and the system's own boxes");
+        if (!Xbox360::available)
+        {
+            machineLine(machineCard(machineSection(body, "Not an Xbox 360"), "Nothing to read", Gray), "", "This screen reads an Xbox 360's own system");
+            machineFooter("");
+            return;
+        }
+
+        Widget@ grid = machineSection(body, "Try the system's own", White, 340);
+        machineAction(grid, "Keyboard", "Its own keyboard, for a name", Blue, WidgetEvent(this.keyboard), "typed");
+        machineAction(grid, "Message box", "Its own question, with three answers", Orange, WidgetEvent(this.message), "chose");
+
+        @grid = machineSection(body, "Players", Green, 260);
+        for (uint p = 0; p < 4; p++)
+        {
+            Widget@ card = machineCard(grid, "Player " + (p + 1), Green);
+            Widget@ row = card.row(12);
+            Widget@ face = row.custom(WidgetDraw(this.face));
+            face.width = 48;
+            face.height = 48;
+            face.tag = int(p);
+            Widget@ text = row.column(2);
+            text.grow = 1;
+            machineLine(text, "who" + p);
+            machineLine(text, "pad" + p, "", "label");
+        }
+
+        @grid = machineSection(body, "System", Blue);
+        Widget@ card = machineCard(grid, "Console", Blue);
+        machineFact(card, "Kernel", "", "" + Xbox360::kernel);
+        machineFact(card, "Region", "", "" + Xbox360::region);
+        machineFact(card, "Video", "", "" + Xbox360::video);
+        @card = machineCard(grid, "Heat", Red);
+        machineMeterFact(card, "Processor", "cpu");
+        machineMeterFact(card, "Graphics", "gpu");
+        @card = machineCard(grid, "Hard disk", Purple);
+        machineMeterFact(card, "Used", "hdd");
+        machineFact(card, "Free", "hddFree");
+        machineFact(card, "At its top", "hddFolders");
+        @card = machineCard(grid, "Now", Yellow);
+        machineFact(card, "Guide", "guide");
+        machineFact(card, "Their music", "music");
+        machineFact(card, "Storage", "storage");
+
+        @grid = machineSection(body, "Extras", Purple);
+        @card = machineCard(grid, "LZX", Purple);
+        string text = "";
+        for (uint i = 0; i < 40; i++)
+            text += "Nexgen on the Xbox 360, squeezed as its packages are. ";
+        string squeezed = Xbox360::compress(text);
+        bool back = Xbox360::decompress(squeezed, text.length()) == text;
+        machineFact(card, "Squeezed", "", text.length() + " bytes to " + squeezed.length());
+        machineFact(card, "Back", "", back ? "the same" : "not the same");
+        @card = machineCard(grid, "Profile", Purple);
+        uint kind;
+        string invert = Xbox360::profileSetting(0, 0x10040002, kind);   // XPROFILE_GAMER_YAXIS_INVERSION
+        machineFact(card, "Y axis", "", invert.length() == 4 ? (invert[0] != 0 ? "inverted" : "as it is") : "no profile");
+        @card = machineCard(grid, "Kinect", Purple);
+        machineFact(card, "Bodies", "kinect");
+
+        machineFooter("A  press     Hold Back  menu");
+        body.focus();
         read();
+    }
+
+    void face(Canvas@ c, Widget@ w)
+    {
+        Texture@ t = pictures[uint(w.tag)];
+        if (t !is null)
+            c.image(t, w.place.x, w.place.y, 48, 48);
+        else
+            c.roundRect(w.place.x, w.place.y, 48, 48, 8, Color(1, 1, 1, 0.06f));
+    }
+
+    void keyboard(Widget@ w)
+    {
+        if (waiting == 0 && Xbox360::askText("Your name", "As it will be shown", "Nexgen", 24))
+            waiting = 1;
+    }
+
+    void message(Widget@ w)
+    {
+        array<string> buttons = { "Yes", "No", "Maybe" };
+        if (waiting == 0 && Xbox360::askChoice("A question", "Is this the system's own message box?", buttons))
+            waiting = 2;
     }
 
     void read()
     {
-        lines.resize(0);
         if (!Xbox360::available)
-        {
-            lines.insertLast("Not an Xbox 360: there is nothing to read here.");
             return;
-        }
-        lines.insertLast("Kernel " + Xbox360::kernel + ", " + Xbox360::region + ", " + Xbox360::video);
-        lines.insertLast("Processor " + Xbox360::cpuTemperature + " C, graphics " + Xbox360::gpuTemperature + " C");
+        array<string> kinds = { "", "Controller", "Wheel", "Arcade stick", "Flight stick", "Dance pad", "Guitar", "", "Drums" };
         for (uint p = 0; p < 4; p++)
         {
-            string who = Xbox360::signedIn(p) ? Xbox360::playerName(p) : "nobody";
+            bool here = Xbox360::signedIn(p);
+            machinePut("who" + p, here ? Xbox360::playerName(p) : "Nobody signed in");
             int kind = Xbox360::padKind(p);
-            array<string> kinds = { "", "controller", "wheel", "arcade stick", "flight stick", "dance pad", "guitar", "", "drums" };
-            string pad = kind < 0 ? "no pad" : uint(kind) < kinds.length() && kinds[kind] != "" ? kinds[kind] : "pad kind " + kind;
-            lines.insertLast("Player " + (p + 1) + ": " + who + ", " + pad);
-            if (pictures[p] is null && Xbox360::signedIn(p))
+            machinePut("pad" + p, kind < 0 ? "No pad" : uint(kind) < kinds.length() && kinds[kind] != "" ? kinds[kind] : "Pad kind " + kind);
+            if (pictures[p] is null && here)
             {
                 Pixels@ face = Xbox360::playerPicture(p);
                 if (face !is null)
                     @pictures[p] = face.texture;
             }
         }
+        machinePut("cpu", Xbox360::cpuTemperature + " C");
+        machinePut("cpuMeter", clamp(float(Xbox360::cpuTemperature) / 100.0f, 0.0f, 1.0f));
+        machinePut("gpu", Xbox360::gpuTemperature + " C");
+        machinePut("gpuMeter", clamp(float(Xbox360::gpuTemperature) / 100.0f, 0.0f, 1.0f));
         uint size = Xbox360::driveSize("hdd");
-        lines.insertLast(size > 0 ? "Hard disk: " + Xbox360::driveFree("hdd") + " of " + size + " MB free, " + Xbox360::folders("hdd:\\").length() + " folders at its top" : "No hard disk");
-        // LZX, there and back; the first player's invert-Y setting, by the SDK's own id; the Kinect's bodies.
-        string text = "";
-        for (uint i = 0; i < 40; i++)
-            text += "Nexgen on the Xbox 360, squeezed as its packages are. ";
-        string squeezed = Xbox360::compress(text);
-        bool back = Xbox360::decompress(squeezed, text.length()) == text;
-        lines.insertLast("LZX: " + text.length() + " bytes to " + squeezed.length() + (back ? ", and back the same" : ", and not back"));
-        uint kind;
-        string invert = Xbox360::profileSetting(0, 0x10040002, kind);   // XPROFILE_GAMER_YAXIS_INVERSION
-        lines.insertLast(invert.length() == 4 ? "Player 1 turns with the Y axis " + (invert[0] != 0 ? "inverted" : "as it is") : "No profile to read");
+        uint free = size > 0 ? Xbox360::driveFree("hdd") : 0;
+        machinePut("hddFree", size > 0 ? free + " of " + size + " MB" : "no hard disk");
+        machinePut("hdd", size > 0 ? int(100.0f * float(size - free) / float(size)) + "%" : "");
+        machinePut("hddMeter", size > 0 ? float(size - free) / float(size) : 0.0f);
+        machinePut("hddFolders", size > 0 ? Xbox360::folders("hdd:\\").length() + " folders" : "");
+        machinePut("guide", Xbox360::guideOpen ? "open" : "closed");
+        machinePut("music", Xbox360::playerMusic ? "playing" : "not playing");
+        machinePut("storage", "changed " + Xbox360::storageChanges + " times");
         if (!kinect)
             kinect = Xbox360::startKinect();
         uint bodies = kinect ? Xbox360::readKinect() : 0;
-        lines.insertLast(!kinect ? "No Kinect" : "Kinect: " + (bodies == 0 ? "nobody in view" : "following bodies " + bodies));
-        lines.insertLast("Guide " + (Xbox360::guideOpen ? "open" : "closed") + ", their own music " + (Xbox360::playerMusic ? "playing" : "not playing") + ", storage changed " +
-                         Xbox360::storageChanges + " times");
+        machinePut("kinect", !kinect ? "no Kinect" : bodies == 0 ? "nobody in view" : "following " + bodies);
     }
 
     void update(float dt)
@@ -73,34 +149,13 @@ class Xbox360Screen : Screen
         }
         if (waiting != 0 && Xbox360::asked != 0)
         {
-            if (Xbox360::asked == 2)
-                said = "Cancelled";
+            if (waiting == 1)
+                machinePut("typed", Xbox360::asked == 2 ? "Cancelled" : "Typed: " + Xbox360::answer);
             else
-                said = waiting == 1 ? "Typed: " + Xbox360::answer : "Chose button " + (Xbox360::choice + 1);
+                machinePut("chose", Xbox360::asked == 2 ? "Cancelled" : "Chose " + (Xbox360::choice == 0 ? "Yes" : Xbox360::choice == 1 ? "No" : "Maybe"));
             waiting = 0;
-        }
-        if (waiting == 0 && Input::pressed("accept") && Xbox360::askText("Your name", "As it will be shown", "Nexgen", 24))
-            waiting = 1;
-        if (waiting == 0 && Input::pressed("alternate"))
-        {
-            array<string> buttons = { "Yes", "No", "Maybe" };
-            if (Xbox360::askChoice("A question", "Is this the system's own message box?", buttons))
-                waiting = 2;
         }
     }
 
-    void draw(Canvas@ c)
-    {
-        c.designHeight(720);
-        c.rect(0, 0, c.width, 720, Color(0.05f, 0.08f, 0.06f));
-        c.text(font, "This Xbox 360", 40, 36);
-        for (uint i = 0; i < lines.length(); i++)
-            c.text(small, lines[i], 40, 90 + float(i) * 32);
-        for (uint p = 0; p < 4; p++)
-        {
-            if (pictures[p] !is null)
-                c.image(pictures[p], 1100, 154 + float(p) * 32 - 4, 28, 28);
-        }
-        c.text(small, said, 40, 660, Color(0.7f, 0.85f, 0.7f));
-    }
+    void draw(Canvas@ c) { machineBackground(c); }
 }

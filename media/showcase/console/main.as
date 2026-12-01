@@ -1,69 +1,103 @@
 // What the original Xbox is and how its dashboard has it set up, only read: engine:settings.as decodes the raw calls.
-// Nothing here writes a setting, changes the picture or touches the network.
+// Nothing here writes a setting, changes the picture or touches the network. What can change (the clock, the network
+// and the pads) is read again every two seconds.
 
 #include "engine:settings.as"
+#include "shared:machine.as"
 
 class ConsoleScreen : Screen
 {
-    Font@ font = Assets::font("engine:freesans.sfn", 22);
-    Font@ small = Assets::font("engine:freesans.sfn", 17);
-    array<string> left, right;
     float refresh = 0;
 
-    void onEnter() { read(); }
-
-    string yes(bool v) { return v ? "yes" : "no"; }
     string twoDigits(int v) { return (v < 10 ? "0" : "") + v; }
 
-    void read()
+    void onEnter()
     {
-        left.resize(0);
-        right.resize(0);
+        Widget@ body = machinePage("Console", "This original Xbox, and how its dashboard has it set up");
         if (!Xbox::available)
         {
-            left.insertLast("Not an original Xbox: there is nothing to read here.");
+            machineLine(machineCard(machineSection(body, "Not an original Xbox"), "Nothing to read", Gray), "", "This screen reads an original Xbox's own hardware");
+            machineFooter("");
             return;
         }
+
+        Widget@ grid = machineSection(body, "Hardware", Blue);
         XboxClocks@ clocks = xboxClocks();
-        left.insertLast("Revision " + xboxRevision() + ", video by " + xboxEncoder() + ", kernel " + Xbox::text(XboxKernel));
-        left.insertLast("Processor " + formatFloat(clocks.cpu, "", 0, 0) + " MHz, front bus " + formatFloat(clocks.fsb, "", 0, 0) + " MHz, graphics " + formatFloat(clocks.gpu, "", 0, 0) +
-                        " MHz, " + Xbox::memoryMegabytes + " MB");
-        left.insertLast("Serial " + Xbox::text(XboxSerial) + ", sold for " + Xbox::text(XboxRegion) + ", " + Xbox::text(XboxVideo) + " on " + Xbox::text(XboxCable));
+        Widget@ card = machineCard(grid, "Processor", Blue);
+        machineFact(card, "Processor", "", formatFloat(clocks.cpu, "", 0, 0) + " MHz");
+        machineFact(card, "Front bus", "", formatFloat(clocks.fsb, "", 0, 0) + " MHz");
+        machineFact(card, "Graphics", "", formatFloat(clocks.gpu, "", 0, 0) + " MHz");
+        machineFact(card, "Memory", "", Xbox::memoryMegabytes + " MB");
+        @card = machineCard(grid, "Board", Blue);
+        machineFact(card, "Revision", "", xboxRevision());
+        machineFact(card, "Video by", "", xboxEncoder());
+        machineFact(card, "Kernel", "", Xbox::text(XboxKernel));
+        @card = machineCard(grid, "Identity", Blue);
+        machineFact(card, "Serial", "", Xbox::text(XboxSerial));
+        machineFact(card, "Sold for", "", Xbox::text(XboxRegion));
+        machineFact(card, "Video", "", Xbox::text(XboxVideo) + " on " + Xbox::text(XboxCable));
+        @card = machineCard(grid, "Running", Blue);
         XboxRefurb@ refurb = xboxRefurb();
-        if (refurb !is null)
-            left.insertLast("Turned on " + refurb.powerOns + " times");
-        array<int>@ now = Xbox::universalTime();
-        left.insertLast("Clock " + now[0] + "-" + twoDigits(now[1]) + "-" + twoDigits(now[2]) + " " + twoDigits(now[3]) + ":" + twoDigits(now[4]) + " universal" +
-                        (Xbox::powerDownIn >= 0 ? ", off in " + Xbox::powerDownIn + " minutes" : ""));
+        machineFact(card, "Turned on", "", refurb !is null ? refurb.powerOns + " times" : "unknown");
         array<string> kinds = { "by another title", "", "from the dashboard", "from a debugger", "from an update" };
         uint kind = Xbox::launchKind;
-        left.insertLast("Started " + (kind < kinds.length() && kind != 1 ? kinds[kind] : "with nothing given to it"));
+        machineFact(card, "Started", "", kind < kinds.length() && kind != 1 ? kinds[kind] : "with nothing given to it");
+        machineFact(card, "Clock", "clock");
+        machineFact(card, "Turns off", "off");
 
+        @grid = machineSection(body, "As the dashboard has it", Purple);
         XboxSettings@ s = xboxSettings();
-        right.insertLast("Language " + xboxLanguageName(s.language) + ", DVD region " + s.dvdRegion);
-        right.insertLast("Video: widescreen " + yes(s.widescreen) + ", 480p " + yes(s.hd480p) + ", 720p " + yes(s.hd720p) + ", 1080i " + yes(s.hd1080i));
-        array<string> audio = { "stereo", "mono", "surround" };
-        right.insertLast("Audio " + (s.audio < 3 ? audio[s.audio] : "?") + ", Dolby Digital " + yes(s.ac3) + ", DTS " + yes(s.dts));
-        right.insertLast("Time zone " + (-s.timeZoneMinutes / 60) + " h (" + s.standardName + "/" + s.daylightName + "), auto off " + yes(s.autoOff));
+        @card = machineCard(grid, "Language and time", Purple);
+        machineFact(card, "Language", "", xboxLanguageName(s.language));
+        machineFact(card, "DVD region", "", "" + s.dvdRegion);
+        machineFact(card, "Time zone", "", (-s.timeZoneMinutes / 60) + " h, " + s.standardName + "/" + s.daylightName);
+        machineFact(card, "Auto off", "", machineYes(s.autoOff));
+        @card = machineCard(grid, "Video", Purple);
+        machineFact(card, "Widescreen", "", machineYes(s.widescreen));
+        machineFact(card, "HD", "", "480p " + machineYes(s.hd480p) + ", 720p " + machineYes(s.hd720p) + ", 1080i " + machineYes(s.hd1080i));
         array<XboxVideoMode@>@ modes = xboxVideoModes();
-        string allowed = "Modes allowed:";
+        string allowed = "";
         for (uint i = 0; i < modes.length(); i++)
-            allowed += " " + modes[i].name;
-        right.insertLast(allowed);
+            allowed += (i > 0 ? ", " : "") + modes[i].name;
+        machineFact(card, "Modes", "", allowed);
+        @card = machineCard(grid, "Audio", Purple);
+        array<string> audio = { "stereo", "mono", "surround" };
+        machineFact(card, "Output", "", s.audio < 3 ? audio[s.audio] : "?");
+        machineFact(card, "Dolby Digital", "", machineYes(s.ac3));
+        machineFact(card, "DTS", "", machineYes(s.dts));
+        @card = machineCard(grid, "Network", Purple);
         XboxNetwork@ saved = xboxNetwork();
-        XboxNetwork@ current = xboxNetworkNow();
+        machineFact(card, "Address", "", saved.fixedAddress ? "fixed, " + saved.address : "DHCP");
+        machineFact(card, "Link", "link");
+        machineFact(card, "Now", "now");
+
+        @grid = machineSection(body, "Pads", Green, 200);
+        for (uint p = 0; p < 4; p++)
+            machineLine(machineCard(grid, "Port " + (p + 1), Green), "pad" + p);
+
+        machineFooter("Only read: nothing here changes a setting, the picture or the network.");
+        body.focus();
+        read();
+    }
+
+    // What can change while the screen is open.
+    void read()
+    {
+        if (!Xbox::available)
+            return;
+        array<int>@ now = Xbox::universalTime();
+        machinePut("clock", now[0] + "-" + twoDigits(now[1]) + "-" + twoDigits(now[2]) + " " + twoDigits(now[3]) + ":" + twoDigits(now[4]) + " universal");
+        machinePut("off", Xbox::powerDownIn >= 0 ? "in " + Xbox::powerDownIn + " minutes" : "never");
         uint link = Xbox::link;
-        right.insertLast("Network " + ((link & 1) != 0 ? ((link & 4) != 0 ? "100" : "10") + " Mbit" : "unplugged") + ", " + (saved.fixedAddress ? "fixed " + saved.address : "DHCP") +
-                         (current.address == "0.0.0.0" ? ", not started by this title" : ", now " + current.address));
-        string pads = "Pads:";
+        machinePut("link", (link & 1) != 0 ? ((link & 4) != 0 ? "100" : "10") + " Mbit" : "unplugged");
+        XboxNetwork@ current = xboxNetworkNow();
+        machinePut("now", current.address == "0.0.0.0" ? "not started by this title" : current.address);
         for (uint p = 0; p < 4; p++)
         {
             int k = Xbox::padKind(p);
-            if (k >= 0)
-                pads += " " + (p + 1) + " " + (k == 1 || k == 2 ? "controller" : k == 0x10 ? "wheel" : k == 0x20 || k == 0x21 ? "arcade stick" : k == 0x30 ? "flight stick" :
-                                                k == 0x50 ? "light gun" : k == 0x80 ? "dance pad" : "kind " + k);
+            machinePut("pad" + p, k < 0 ? "Nothing in" : k == 1 || k == 2 ? "Controller" : k == 0x10 ? "Wheel" : k == 0x20 || k == 0x21 ? "Arcade stick" : k == 0x30 ? "Flight stick" :
+                                       k == 0x50 ? "Light gun" : k == 0x80 ? "Dance pad" : "Kind " + k);
         }
-        right.insertLast(pads == "Pads:" ? "No pads" : pads);
     }
 
     void update(float dt)
@@ -76,16 +110,5 @@ class ConsoleScreen : Screen
         }
     }
 
-    void draw(Canvas@ c)
-    {
-        c.designHeight(720);
-        c.rect(0, 0, c.width, 720, Color(0.06f, 0.07f, 0.1f));
-        c.text(font, "This console", 40, 36);
-        for (uint i = 0; i < left.length(); i++)
-            c.text(small, left[i], 40, 90 + float(i) * 30);
-        c.text(font, "As the dashboard has it", 40, 300);
-        for (uint i = 0; i < right.length(); i++)
-            c.text(small, right[i], 40, 354 + float(i) * 30);
-        c.text(small, "Only read: nothing here changes a setting, the picture or the network.", 40, 676, Color(0.6f, 0.65f, 0.75f));
-    }
+    void draw(Canvas@ c) { machineBackground(c); }
 }

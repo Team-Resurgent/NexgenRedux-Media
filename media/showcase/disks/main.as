@@ -1,76 +1,83 @@
 // The original Xbox's hard disk, only read: its model and serial as the system has them, its partitions from its
-// table (or the usual ones), what FATX each says of itself, and the drives and memory units. Elsewhere, the same
-// read from a picture of a disk made here in memory, so the library can be seen on any machine.
+// table (or the usual ones), what FATX each says of itself, how full each drive is, and the memory units. Elsewhere,
+// the same read from a picture of a disk made here in memory, so the library can be seen on any machine.
 // Nothing here writes: engine:disk.as can, and only what is sure of itself should do that to a real disk.
 
 #include "engine:disk.as"
+#include "shared:machine.as"
 
 class DisksScreen : Screen
 {
-    Font@ font = Assets::font("engine:freesans.sfn", 22);
-    Font@ small = Assets::font("engine:freesans.sfn", 18);
-    array<string> lines;
-    string title;
-
     void onEnter()
     {
         XboxDisk@ disk = Xbox::available ? Xbox::disk(0) : null;
-        if (disk !is null)
-        {
-            title = "This Xbox's hard disk: " + Xbox::text(XboxDiskModel) + ", " + Xbox::text(XboxDiskSerial) + ", " + (disk.sectors / 2048) + " MB";
-        }
-        else
-        {
+        bool real = disk !is null;
+        if (!real)
             @disk = pictureOfADisk();
-            title = Xbox::available ? "The hard disk couldn't be opened" : "Not an Xbox: a picture of a disk, made here in memory";
-        }
-        array<XboxPartition@>@ parts = xboxPartitions(disk);
-        bool table = disk.read(0).substr(0, 16) == "****PARTINFO****";
+        Widget@ body = machinePage("Disks", real ? "This Xbox's hard disk, its partitions and drives, only read"
+                                                 : "Not an Xbox: a picture of a disk, made here in memory");
+
+        // The disk itself
+        Widget@ grid = machineSection(body, "Hard disk", White, 420);
+        Widget@ card = machineCard(grid, real ? Xbox::text(XboxDiskModel) : "A picture of a disk", Blue);
+        if (real)
+            machineFact(card, "Serial", "serial", Xbox::text(XboxDiskSerial));
+        machineFact(card, "Size", "size", sizeOf(disk.sectors));
         string first = disk.read(0);
-        string start = "Sector 0 (" + first.length() + " bytes) begins:";
-        for (uint i = 0; i < 24 && i < first.length(); i++)
-            start += " " + formatInt(first[i], "0H", 2);
-        lines.insertLast(start);
-        if (disk.isImage)
-            lines.insertLast(table ? "Its own table, of " + parts.length() + " partitions:" : "The usual " + parts.length() + " partitions:");
-        else
-            lines.insertLast((table ? "A table on the disk; " : "No table on the disk; ") + parts.length() + " partitions, as the system has them:");
+        bool table = first.substr(0, 16) == "****PARTINFO****";
+        machineFact(card, "Table", "table", table ? "its own, at sector 0" : real ? "none: as the system has them" : "none: the usual ones");
+        string start = "";
+        for (uint i = 0; i < 8 && i < first.length(); i++)
+            start += (i > 0 ? " " : "") + formatInt(first[i], "0H", 2);
+        machineFact(card, "Sector 0", "sector0", start + " ...");
+
+        // Its partitions, with how full the drive on each is
+        array<XboxPartition@>@ parts = xboxPartitions(disk);
+        @grid = machineSection(body, "Partitions", Blue);
         for (uint i = 0; i < parts.length(); i++)
         {
             XboxPartition@ p = parts[i];
+            string letter = driveOf(p.name);
+            @card = machineCard(grid, "Partition " + p.number + (letter != "" ? "   " + letter + ":" : ""), letter == "C" ? Orange : letter == "E" ? Green : letter == "F" || letter == "G" ? Purple : Gray);
+            machineFact(card, "Name", "", p.name);
+            machineFact(card, "Size", "", sizeOf(p.sectors));
+            machineFact(card, "Starts at", "", "sector " + p.start);
             FatxInfo@ fatx = fatxInfo(disk, p);
-            string what = fatx is null ? "not FATX" : "FATX, clusters of " + (fatx.clusterBytes() / 1024) + " KB";
-            lines.insertLast("Partition" + p.number + "   " + p.name + "   " + sizeOf(p.sectors) + " at sector " + p.start + "   " + what);
+            machineFact(card, "Clusters", "", fatx is null ? "not FATX" : "FATX, " + (fatx.clusterBytes() / 1024) + " KB");
+            uint size = real && letter != "" ? Xbox::driveSize(letter) : 0;
+            if (size > 0)
+            {
+                uint free = Xbox::driveFree(letter);
+                machineMeter(card, "", float(size - free) / float(size));
+                machineLine(card, "", free + " of " + size + " MB free", "label");
+            }
         }
+
+        // Memory units
         if (Xbox::available)
         {
-            // Four to a line, so they fit.
-            string drives = "Drives:";
-            uint shown = 0;
-            array<string> letters = { "C", "E", "F", "G", "X", "Y", "Z" };
-            for (uint i = 0; i < letters.length(); i++)
-            {
-                uint size = Xbox::driveSize(letters[i]);
-                if (size == 0)
-                    continue;
-                if (shown > 0 && shown % 4 == 0)
-                {
-                    lines.insertLast(drives);
-                    drives = "            ";
-                }
-                drives += "   " + letters[i] + " " + Xbox::driveFree(letters[i]) + " of " + size + " MB free";
-                shown++;
-            }
-            lines.insertLast(drives);
+            @grid = machineSection(body, "Memory units", Yellow);
             uint units = Xbox::memoryUnits;
-            string mus = "Memory units in:";
             for (uint b = 0; b < 8; b++)
             {
-                if ((units & (1 << b)) != 0)
-                    mus += "   port " + (b / 2 + 1) + (b % 2 == 0 ? " top" : " bottom");
+                if ((units & (1 << b)) == 0)
+                    continue;
+                @card = machineCard(grid, "Port " + (b / 2 + 1) + (b % 2 == 0 ? ", top" : ", bottom"), Yellow);
+                machineLine(card, "", "In");
             }
-            lines.insertLast(units == 0 ? "No memory units in" : mus);
+            if (units == 0)
+                machineLine(machineCard(grid, "None in", Gray), "", "A memory unit put in shows here when the screen is opened");
         }
+        machineFooter("Only read: nothing here writes, formats or sends a raw command.");
+        body.focus();
+    }
+
+    // "XBOX DATA E" is E, "DRIVE F" is F.
+    string driveOf(const string &in name)
+    {
+        if (name.length() >= 2 && name[name.length() - 2] == 32)
+            return name.substr(name.length() - 1);
+        return "";
     }
 
     // A small disk in memory: a table of two partitions, each with a FATX header, as a formatter leaves them.
@@ -92,17 +99,9 @@ class DisksScreen : Screen
         return disk;
     }
 
-    string sizeOf(uint64 sectors) { return sectors < 2048 ? "" + (sectors / 2) + " KB" : "" + (sectors / 2048) + " MB"; }
+    string sizeOf(uint64 sectors) { return sectors < 2048 ? "" + (sectors / 2) + " KB" : sectors < 2048 * 10240 ? "" + (sectors / 2048) + " MB" : formatFloat(double(sectors) / (2048.0 * 1024.0), "", 0, 1) + " GB"; }
 
     void update(float dt) {}
 
-    void draw(Canvas@ c)
-    {
-        c.designHeight(720);
-        c.rect(0, 0, c.width, 720, Color(0.06f, 0.07f, 0.1f));
-        c.text(font, title, 40, 36);
-        for (uint i = 0; i < lines.length(); i++)
-            c.text(small, lines[i], 40, 96 + float(i) * 34, i == 0 ? Color(0.7f, 0.8f, 1) : White);
-        c.text(small, "Only read: nothing here writes, formats or sends a raw command.", 40, 660, Color(0.6f, 0.65f, 0.75f));
-    }
+    void draw(Canvas@ c) { machineBackground(c); }
 }

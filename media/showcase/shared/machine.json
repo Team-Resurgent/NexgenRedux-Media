@@ -1,0 +1,15 @@
+{
+  "styles": {
+    "title": { "size": 52 },
+    "small": { "size": 18, "text": "#a6b2c8" },
+    "tile": { "base": "plain", "size": 25, "text": "$strong" },
+    "label": { "size": 17, "text": "#8d98ae" },
+    "value": { "size": 18, "text": "#e4eaf6" },
+    "result": { "size": 18, "text": "#8fc3ff" },
+    "meter": { "base": "plain", "line": "$accent", "track": "#ffffff14", "minHeight": 8, "minWidth": 0 },
+    "row": { "back": "#1c2133", "radius": 14, "padding": [16, 14], "gap": 12, "line": "#00000000", "lineWidth": 4,
+             "focused": { "back": "#2b3652", "line": "$accent", "lineWidth": 4, "scale": 1.025 } },
+    "card": { "back": "#161b2a", "radius": 14, "padding": [16, 12], "gap": 6, "align": "stretch", "line": "#00000000", "lineWidth": 3,
+              "focused": { "back": "#222a40", "line": "$accent", "lineWidth": 3 } }
+  }
+}
