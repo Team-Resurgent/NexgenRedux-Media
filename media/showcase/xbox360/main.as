@@ -10,6 +10,7 @@ class Xbox360Screen : Screen
     string said = "Accept: the system's keyboard   Alternate: its message box";
     int waiting = 0;   // 1 the keyboard, 2 the message
     float refresh = 0;
+    bool kinect = false;
 
     void onEnter()
     {
@@ -44,6 +45,20 @@ class Xbox360Screen : Screen
         }
         uint size = Xbox360::driveSize("hdd");
         lines.insertLast(size > 0 ? "Hard disk: " + Xbox360::driveFree("hdd") + " of " + size + " MB free, " + Xbox360::folders("hdd:\\").length() + " folders at its top" : "No hard disk");
+        // LZX, there and back; the first player's invert-Y setting, by the SDK's own id; the Kinect's bodies.
+        string text = "";
+        for (uint i = 0; i < 40; i++)
+            text += "Nexgen on the Xbox 360, squeezed as its packages are. ";
+        string squeezed = Xbox360::compress(text);
+        bool back = Xbox360::decompress(squeezed, text.length()) == text;
+        lines.insertLast("LZX: " + text.length() + " bytes to " + squeezed.length() + (back ? ", and back the same" : ", and not back"));
+        uint kind;
+        string invert = Xbox360::profileSetting(0, 0x10040002, kind);   // XPROFILE_GAMER_YAXIS_INVERSION
+        lines.insertLast(invert.length() == 4 ? "Player 1 turns with the Y axis " + (invert[0] != 0 ? "inverted" : "as it is") : "No profile to read");
+        if (!kinect)
+            kinect = Xbox360::startKinect();
+        uint bodies = kinect ? Xbox360::readKinect() : 0;
+        lines.insertLast(!kinect ? "No Kinect" : "Kinect: " + (bodies == 0 ? "nobody in view" : "following bodies " + bodies));
         lines.insertLast("Guide " + (Xbox360::guideOpen ? "open" : "closed") + ", their own music " + (Xbox360::playerMusic ? "playing" : "not playing") + ", storage changed " +
                          Xbox360::storageChanges + " times");
     }
