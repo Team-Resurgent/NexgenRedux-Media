@@ -1,0 +1,12 @@
+{
+  "styles": {
+    "title": { "size": 52 },
+    "small": { "size": 18, "text": "#a6b2c8" },
+    "section": { "size": 24, "text": "#dfe6f5" },
+    "tile": { "base": "plain", "size": 27, "text": "$strong" },
+    "result": { "size": 18, "text": "#8fc3ff" },
+    "row": { "back": "#1c2133", "radius": 14, "padding": [16, 14], "gap": 12, "line": "#00000000", "lineWidth": 4,
+             "focused": { "back": "#2b3652", "line": "$accent", "lineWidth": 4, "scale": 1.025 } },
+    "card": { "back": "#161b2a", "radius": 14, "padding": [16, 14], "gap": 8 }
+  }
+}

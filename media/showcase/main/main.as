@@ -4,7 +4,7 @@ class MainScreen : Screen
 {
     Widget@ list;
     Widget@ status;
-    array<uint> tiles;      // indices of the screens on offer
+    array<uint> tiles;      // indices of the screens on offer, in their order
     Color accent(const string &in category)
     {
         if (category == "Drawing") return Blue;
@@ -37,22 +37,46 @@ class MainScreen : Screen
         names.label("A showcase of the engine, " + App::version + ". Every tile is one script.", "small");
         @status = top.label("", "small");
         status.self = PlaceStart;
-        @list = page.list(tiles.length(), 118, WidgetRow(this.fill));
-        list.gap = 16;
-        list.columnWidth = 250;
-        list.onClick(WidgetEvent(this.onOpen));
+        // One list, broken by a heading where each category starts: what only this machine has comes first, to test it.
+        array<string> categories = { "This machine" };
+        for (uint i = 0; i < tiles.length(); i++)
+            if (categories.find(Screens::category(tiles[i])) < 0)
+                categories.insertLast(Screens::category(tiles[i]));
+        @list = page.scroll(10);
+        list.grow = 1;
+        for (uint k = 0; k < categories.length(); k++)
+        {
+            Widget@ grid;
+            for (uint i = 0; i < tiles.length(); i++)
+            {
+                if (Screens::category(tiles[i]) != categories[k])
+                    continue;
+                if (grid is null)
+                {
+                    string name = categories[k] == "" ? "Other" : categories[k];
+                    list.label(name == "This machine" ? name + ": " + App::platform : name, "section");
+                    @grid = list.grid(0, 16);
+                    grid.columnWidth = 250;
+                }
+                tile(grid, tiles[i]);
+            }
+        }
+        list.focus();
         Widget@ help = page.label(Input::usingPad ? "A  open     Start  menu     Hold Back  menu from anywhere" : "Enter  open     Arrows  move     Escape  menu from anywhere", "small");
         help.self = PlaceCenter;
     }
 
-    void fill(Widget@ row, int i)
+    void tile(Widget@ grid, uint screen)
     {
-        uint screen = tiles[uint(i)];
+        Widget@ row = grid.button("", WidgetEvent(this.onOpen)).row(12);
+        row.parent.style = "row";
+        row.parent.tag = int(screen);
+        row.parent.height = 118;
         row.align = PlaceStretch;
         Widget@ stripe = row.custom(WidgetDraw(this.stripe));
         stripe.width = 6;
         stripe.height = 28;
-        stripe.tag = i;
+        stripe.tag = int(screen);
         Widget@ text = row.column(6);
         text.grow = 1;
         text.label(Screens::title(screen), "tile");
@@ -62,10 +86,10 @@ class MainScreen : Screen
     void stripe(Canvas@ c, Widget@ w)
     {
         Vec2 p = w.place;
-        c.roundRect(p.x, p.y + 3, 6, 25, 3, accent(Screens::category(tiles[uint(w.tag)])));
+        c.roundRect(p.x, p.y + 3, 6, 25, 3, accent(Screens::category(uint(w.tag))));
     }
 
-    void onOpen(Widget@ w) { Screens::push(Screens::id(tiles[uint(w.chosen)])); }
+    void onOpen(Widget@ w) { Screens::push(Screens::id(uint(w.tag))); }
 
     void update(float dt)
     {
