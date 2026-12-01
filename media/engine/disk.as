@@ -9,9 +9,10 @@
 //         print(parts[i].name + " " + parts[i].megabytes() + " MB, " + parts[i].device(0));
 //     FatxInfo@ fatx = fatxInfo(disk, parts[0]);   // null if it isn't FATX
 //
-// A disk with a table at its start ("****PARTINFO****", as modified firmware writes for disks bigger than 8 GB) has
-// up to 14 partitions, numbered as the table has them. Without one, it has the usual seven: E, C, X, Y, Z, then F
-// with the rest of the first 128 GB and G beyond. Writing a table (writeXboxPartitions) needs Xbox::unsafe on the
+// On the console's own disk, xboxPartitions asks the system where each partition is, as its firmware set them up:
+// some firmware keeps a table at the disk's start ("****PARTINFO****"), and some decides by its own settings. On a
+// picture of a disk, a table at its start has up to 14 partitions, numbered as it has them; without one, the usual
+// seven: E, C, X, Y, Z, then F with the rest of the first 128 GB and G beyond. Writing a table (writeXboxPartitions) needs Xbox::unsafe on the
 // console, and after it the partitions are formatted with Xbox::format.
 
 // The usual places, in sectors of 512 bytes.
@@ -69,8 +70,31 @@ string diskZeros(uint count)
     return made;
 }
 
-// The partitions: from the table if there is one, else the usual ones.
+// The usual names, by number.
+string xboxPartitionName(uint number)
+{
+    array<string> names = { "XBOX DATA E", "XBOX SHELL C", "XBOX CACHE X", "XBOX CACHE Y", "XBOX CACHE Z", "DRIVE F", "DRIVE G" };
+    return number >= 1 && number <= names.length() ? names[number - 1] : "PARTITION " + number;
+}
+
+// The partitions. On the console's own disk, as the system has them, which is how its firmware set them up, whether
+// or not a table on the disk says so. On a picture of one, as xboxPartitionsOnDisk reads them.
 array<XboxPartition@>@ xboxPartitions(XboxDisk@ disk)
+{
+    if (disk is null || disk.isImage)
+        return xboxPartitionsOnDisk(disk);
+    array<XboxPartition@> parts;
+    for (uint number = 1; number <= 14; number++)
+    {
+        uint64 start, sectors;
+        if (Xbox::partition(disk.number, number, start, sectors))
+            parts.insertLast(XboxPartition(xboxPartitionName(number), number, start, sectors));
+    }
+    return parts.length() > 0 ? parts : xboxPartitionsOnDisk(disk);
+}
+
+// What the disk itself says: its table at the start if there is one ("****PARTINFO****"), else the usual ones.
+array<XboxPartition@>@ xboxPartitionsOnDisk(XboxDisk@ disk)
 {
     array<XboxPartition@> parts;
     if (disk is null || disk.sectors == 0 || disk.sectorSize != 512)

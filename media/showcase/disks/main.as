@@ -26,7 +26,15 @@ class DisksScreen : Screen
         }
         array<XboxPartition@>@ parts = xboxPartitions(disk);
         bool table = disk.read(0).substr(0, 16) == "****PARTINFO****";
-        lines.insertLast(table ? "Its own table, of " + parts.length() + " partitions:" : "The usual " + parts.length() + " partitions:");
+        string first = disk.read(0);
+        string start = "Sector 0 (" + first.length() + " bytes) begins:";
+        for (uint i = 0; i < 24 && i < first.length(); i++)
+            start += " " + formatInt(first[i], "0H", 2);
+        lines.insertLast(start);
+        if (disk.isImage)
+            lines.insertLast(table ? "Its own table, of " + parts.length() + " partitions:" : "The usual " + parts.length() + " partitions:");
+        else
+            lines.insertLast((table ? "A table on the disk; " : "No table on the disk; ") + parts.length() + " partitions, as the system has them:");
         for (uint i = 0; i < parts.length(); i++)
         {
             XboxPartition@ p = parts[i];
@@ -36,13 +44,22 @@ class DisksScreen : Screen
         }
         if (Xbox::available)
         {
+            // Four to a line, so they fit.
             string drives = "Drives:";
+            uint shown = 0;
             array<string> letters = { "C", "E", "F", "G", "X", "Y", "Z" };
             for (uint i = 0; i < letters.length(); i++)
             {
                 uint size = Xbox::driveSize(letters[i]);
-                if (size > 0)
-                    drives += "   " + letters[i] + " " + Xbox::driveFree(letters[i]) + " of " + size + " MB free";
+                if (size == 0)
+                    continue;
+                if (shown > 0 && shown % 4 == 0)
+                {
+                    lines.insertLast(drives);
+                    drives = "            ";
+                }
+                drives += "   " + letters[i] + " " + Xbox::driveFree(letters[i]) + " of " + size + " MB free";
+                shown++;
             }
             lines.insertLast(drives);
             uint units = Xbox::memoryUnits;
