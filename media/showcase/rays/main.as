@@ -1,4 +1,4 @@
-// Ray tracing, where the GPU can (Vulkan, on a GPU with ray queries): a stage at dusk with a floor like still water,
+// Ray tracing, where the GPU can (Vulkan with ray queries, Direct3D 12 with DXR 1.1): a stage at dusk with a polished floor,
 // a chrome ball, a gold ring turning, copper and glass-smooth blocks and two dancers. Every light casts its own sharp
 // shadow, the sun's comes from what is out of view as well, and everything smooth shows what is really round it: the
 // ball shows the dancers and the orbs, the floor shows all of it. Accept turns the rays off and on, to see the
@@ -112,14 +112,14 @@ class RaysScreen : Screen
         c.roundRect(20, 20, 980, 136, 12, Color(0, 0, 0, 0.5f));
         string how;
         if (!Space::canTrace)
-            how = "This GPU can't trace rays: shadow maps and the sky, as before. Rays need Vulkan with ray queries.";
+            how = "This GPU can't trace rays: shadow maps and the sky, as before. Rays need Vulkan or Direct3D 12.";
         else if (Space::traced)
             how = Space::rayReflections ? "Ray traced: every light's shadow, and real reflections" : "Ray traced: every light's shadow; reflections of the sky only";
         else
             how = "Rasterised: shadow maps for the sun, one spotlight and one lantern; the sky in what shines";
         c.text(big, "Ray Tracing", 40, 30);
         c.text(font, how, 40, 76);
-        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: reflections " + (Space::rayReflections ? "off" : "on") : "Choose Vulkan with --gpu vulkan, or App::gpu";
+        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: reflections " + (Space::rayReflections ? "off" : "on") : "Choose Vulkan or Direct3D 12: --gpu, or the gpu setting";
         c.text(font, keys + "    " + App::gpu + "  " + formatInt(int(App::fps + 0.5f)) + " fps", 40, 112);
     }
 }
