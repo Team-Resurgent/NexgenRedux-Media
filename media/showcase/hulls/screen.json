@@ -1,0 +1,8 @@
+{
+  "title": "Convex Hulls",
+  "description": "Colliders that fit any shape, split where hollow",
+  "category": "3D",
+  "order": 192,
+  "demo": "wait:3 accept wait:3 left wait:3 accept wait:1 up wait:3",
+  "seconds": 14
+}
