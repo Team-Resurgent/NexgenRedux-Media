@@ -1,0 +1,8 @@
+{
+  "title": "Ray Tracing",
+  "description": "Traced shadows from every light, real reflections",
+  "category": "3D",
+  "order": 212,
+  "demo": "wait:8 accept wait:4 accept wait:4",
+  "seconds": 16
+}
