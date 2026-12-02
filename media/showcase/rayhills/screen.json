@@ -1,0 +1,8 @@
+{
+  "title": "Traced Hills",
+  "description": "Soft traced shadows on land, blocks and shapes",
+  "category": "3D",
+  "order": 213,
+  "demo": "wait:6 up wait:3 up wait:3 right wait:3 accept wait:3",
+  "seconds": 18
+}

@@ -1,5 +1,5 @@
-// Ray tracing, where the GPU can (Vulkan with ray queries, Direct3D 12 with DXR 1.1): a stage at dusk with a polished floor,
-// a chrome ball, a gold ring turning, copper and glass-smooth blocks and two dancers. Every light casts its own sharp
+// Ray tracing, where the GPU can (Vulkan, Direct3D 12 or Metal): a stage at dusk with a polished floor,
+// a chrome ball, a gold ring turning, copper and glass-smooth blocks and two dancers. Every light casts its own soft-edged
 // shadow, the sun's comes from what is out of view as well, and everything smooth shows what is really round it: the
 // ball shows the dancers and the orbs, the floor shows all of it. Accept turns the rays off and on, to see the
 // difference; Up and Down the reflections alone.
