@@ -112,14 +112,14 @@ class RaysScreen : Screen
         c.roundRect(20, 20, 980, 136, 12, Color(0, 0, 0, 0.5f));
         string how;
         if (!Space::canTrace)
-            how = "This GPU can't trace rays: shadow maps and the sky, as before. Rays need Vulkan or Direct3D 12.";
+            how = "This GPU can't trace rays: shadow maps and the sky, as before. Rays need Vulkan, Direct3D 12 or Metal.";
         else if (Space::traced)
             how = Space::rayReflections ? "Ray traced: every light's shadow, and real reflections" : "Ray traced: every light's shadow; reflections of the sky only";
         else
             how = "Rasterised: shadow maps for the sun, one spotlight and one lantern; the sky in what shines";
         c.text(big, "Ray Tracing", 40, 30);
         c.text(font, how, 40, 76);
-        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: reflections " + (Space::rayReflections ? "off" : "on") : "Choose Vulkan or Direct3D 12: --gpu, or the gpu setting";
+        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: reflections " + (Space::rayReflections ? "off" : "on") : "Another GPU may: --gpu, or the gpu setting";
         c.text(font, keys + "    " + App::gpu + "  " + formatInt(int(App::fps + 0.5f)) + " fps", 40, 112);
     }
 }
