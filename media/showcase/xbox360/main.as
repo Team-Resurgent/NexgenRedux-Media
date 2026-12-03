@@ -122,7 +122,7 @@ class Xbox360Screen : Screen
         for (uint p = 0; p < 4; p++)
         {
             bool here = Xbox360::signedIn(p);
-            machinePut("who" + p, here ? Xbox360::playerName(p) : "Nobody signed in");
+            machinePut("who" + p, here ? Xbox360::playerName(p) : "Not signed in");
             int kind = Xbox360::padKind(p);
             machinePut("pad" + p, kind < 0 ? "No pad" : uint(kind) < kinds.length() && kinds[kind] != "" ? kinds[kind] : "Pad kind " + kind);
             if (pictures[p] is null && here)
