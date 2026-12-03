@@ -33,7 +33,7 @@ class AtaResult
     string data;        // a sector, for a command that gives one
 }
 
-void ataStep(array<uint>@ steps, PortStep step, uint port, uint value = 0, uint mask = 0)
+void ataStep(array<uint>@ steps, Xbox::PortStep step, uint port, uint value = 0, uint mask = 0)
 {
     steps.insertLast(uint(step));
     steps.insertLast(port);
@@ -53,27 +53,27 @@ AtaResult@ ataRun(uint drive, uint command, uint features, uint count, uint lbaL
 {
     AtaResult result;
     array<uint> steps;
-    ataStep(steps, PortOut8, kAtaControl, 0x02);                          // its interrupt off
-    ataStep(steps, PortWaitFor, kAtaCommand, 0, kAtaBusy);
-    ataStep(steps, PortOut8, kAtaDevice, 0xA0 | (drive << 4));
-    ataStep(steps, PortStall, 0, 2);
-    ataStep(steps, PortWaitFor, kAtaCommand, 0, kAtaBusy);
-    ataStep(steps, PortOut8, kAtaFeatures, features);
-    ataStep(steps, PortOut8, kAtaCount, count);
-    ataStep(steps, PortOut8, kAtaLbaLow, lbaLow);
-    ataStep(steps, PortOut8, kAtaLbaMid, lbaMid);
-    ataStep(steps, PortOut8, kAtaLbaHigh, lbaHigh);
-    ataStep(steps, PortOut8, kAtaCommand, command);
-    ataStep(steps, PortStall, 0, 2);
-    ataStep(steps, PortWaitFor, kAtaCommand, 0, kAtaBusy);
-    ataStep(steps, PortIn8, kAtaCommand);                                // 0: the status
-    ataStep(steps, PortIn8, kAtaFeatures);                               // 1: the error
-    ataStep(steps, PortIn8, kAtaCount);                                  // 2: the count
+    ataStep(steps, Xbox::PortStep::Out8, kAtaControl, 0x02);                          // its interrupt off
+    ataStep(steps, Xbox::PortStep::WaitFor, kAtaCommand, 0, kAtaBusy);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaDevice, 0xA0 | (drive << 4));
+    ataStep(steps, Xbox::PortStep::Stall, 0, 2);
+    ataStep(steps, Xbox::PortStep::WaitFor, kAtaCommand, 0, kAtaBusy);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaFeatures, features);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaCount, count);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaLbaLow, lbaLow);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaLbaMid, lbaMid);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaLbaHigh, lbaHigh);
+    ataStep(steps, Xbox::PortStep::Out8, kAtaCommand, command);
+    ataStep(steps, Xbox::PortStep::Stall, 0, 2);
+    ataStep(steps, Xbox::PortStep::WaitFor, kAtaCommand, 0, kAtaBusy);
+    ataStep(steps, Xbox::PortStep::In8, kAtaCommand);                                // 0: the status
+    ataStep(steps, Xbox::PortStep::In8, kAtaFeatures);                               // 1: the error
+    ataStep(steps, Xbox::PortStep::In8, kAtaCount);                                  // 2: the count
     if (readsSector)
-        ataStep(steps, PortReadWords, kAtaData, 256);                    // 3 on: the sector
-    ataStep(steps, PortIn8, kAtaCommand);                                // last: the status, which clears it
-    ataStep(steps, PortOut8, kAtaDevice, 0xA0);                          // the hard disk again, as the driver left it
-    ataStep(steps, PortOut8, kAtaControl, 0x00);                         // its interrupt on again
+        ataStep(steps, Xbox::PortStep::ReadWords, kAtaData, 256);                    // 3 on: the sector
+    ataStep(steps, Xbox::PortStep::In8, kAtaCommand);                                // last: the status, which clears it
+    ataStep(steps, Xbox::PortStep::Out8, kAtaDevice, 0xA0);                          // the hard disk again, as the driver left it
+    ataStep(steps, Xbox::PortStep::Out8, kAtaControl, 0x00);                         // its interrupt on again
     array<uint> read;
     bool waited = Xbox::portSteps(steps, read);
     if (read.length() < 4)

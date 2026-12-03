@@ -315,7 +315,7 @@ class DashboardScreen : Screen
                 if (Xbox::available)
                 {
                     names = { "Kernel", "Processor", "Board", "Fan", "Drive E", "Network" };
-                    values = { Xbox::text(XboxKernel) + ", " + Xbox::text(XboxHardware), degrees(readings[0]), degrees(readings[1]), readings[2] < 0 ? "-" : formatInt(readings[2]) + "%",
+                    values = { Xbox::text(Xbox::Text::Kernel) + ", " + Xbox::text(Xbox::Text::Hardware), degrees(readings[0]), degrees(readings[1]), readings[2] < 0 ? "-" : formatInt(readings[2]) + "%",
                         formatInt(int(driveFree)) + " of " + formatInt(int(driveSize)) + " MB free", Net::address == "" ? "Not connected" : Net::address };
                 }
             }

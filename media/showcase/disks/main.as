@@ -10,7 +10,7 @@ class DisksScreen : Screen
 {
     void onEnter()
     {
-        XboxDisk@ disk = Xbox::available ? Xbox::disk(0) : null;
+        Xbox::Disk@ disk = Xbox::available ? Xbox::disk(0) : null;
         bool real = disk !is null;
         if (!real)
             @disk = pictureOfADisk();
@@ -19,9 +19,9 @@ class DisksScreen : Screen
 
         // The disk itself
         Widget@ grid = machineSection(body, "Hard disk", White, 420);
-        Widget@ card = machineCard(grid, real ? Xbox::text(XboxDiskModel) : "A picture of a disk", Blue);
+        Widget@ card = machineCard(grid, real ? Xbox::text(Xbox::Text::DiskModel) : "A picture of a disk", Blue);
         if (real)
-            machineFact(card, "Serial", "serial", Xbox::text(XboxDiskSerial));
+            machineFact(card, "Serial", "serial", Xbox::text(Xbox::Text::DiskSerial));
         machineFact(card, "Size", "size", sizeOf(disk.sectors));
         string first = disk.read(0);
         bool table = first.substr(0, 16) == "****PARTINFO****";
@@ -81,9 +81,9 @@ class DisksScreen : Screen
     }
 
     // A small disk in memory: a table of two partitions, each with a FATX header, as a formatter leaves them.
-    XboxDisk@ pictureOfADisk()
+    Xbox::Disk@ pictureOfADisk()
     {
-        XboxDisk@ disk = XboxDisk(diskZeros(64 * 512));
+        Xbox::Disk@ disk = Xbox::Disk(diskZeros(64 * 512));
         array<XboxPartition@> parts = { XboxPartition("XBOX DATA E", 1, 4, 20), XboxPartition("DRIVE F", 6, 30, 30) };
         writeXboxPartitions(disk, parts);
         array<uint> clusters = { 32, 128 };

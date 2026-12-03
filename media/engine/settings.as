@@ -319,8 +319,8 @@ array<XboxVideoMode@>@ xboxVideoModes()
 {
     array<XboxVideoMode@> modes;
     XboxSettings@ s = xboxSettings();
-    bool pal = Xbox::text(XboxVideo) == "PAL";
-    bool hd = Xbox::text(XboxCable) == "Component";
+    bool pal = Xbox::text(Xbox::Text::Video) == "PAL";
+    bool hd = Xbox::text(Xbox::Text::Cable) == "Component";
     if (pal && !s.pal60)
         modes.insertLast(XboxVideoMode(640, 576, false, s.widescreen, "576i (50 Hz)"));
     else

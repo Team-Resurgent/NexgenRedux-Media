@@ -1,9 +1,9 @@
 // The partitions of an original Xbox's disk, and the FATX on them, read from its sectors: #include "engine:disk.as"
 //
-// It reads an XboxDisk: the console's own (Xbox::disk(0)), or a picture of one in memory on any machine. An Xbox's
+// It reads an Xbox::Disk: the console's own (Xbox::disk(0)), or a picture of one in memory on any machine. An Xbox's
 // hard disks have sectors of 512 bytes, which the partitions here are counted in.
 //
-//     XboxDisk@ disk = Xbox::disk(0);
+//     Xbox::Disk@ disk = Xbox::disk(0);
 //     array<XboxPartition@>@ parts = xboxPartitions(disk);
 //     for (uint i = 0; i < parts.length(); i++)
 //         print(parts[i].name + " " + parts[i].megabytes() + " MB, " + parts[i].device(0));
@@ -79,7 +79,7 @@ string xboxPartitionName(uint number)
 
 // The partitions. On the console's own disk, as the system has them, which is how its firmware set them up, whether
 // or not a table on the disk says so. On a picture of one, as xboxPartitionsOnDisk reads them.
-array<XboxPartition@>@ xboxPartitions(XboxDisk@ disk)
+array<XboxPartition@>@ xboxPartitions(Xbox::Disk@ disk)
 {
     if (disk is null || disk.isImage)
         return xboxPartitionsOnDisk(disk);
@@ -94,7 +94,7 @@ array<XboxPartition@>@ xboxPartitions(XboxDisk@ disk)
 }
 
 // What the disk itself says: its table at the start if there is one ("****PARTINFO****"), else the usual ones.
-array<XboxPartition@>@ xboxPartitionsOnDisk(XboxDisk@ disk)
+array<XboxPartition@>@ xboxPartitionsOnDisk(Xbox::Disk@ disk)
 {
     array<XboxPartition@> parts;
     if (disk is null || disk.sectors == 0 || disk.sectorSize != 512)
@@ -173,7 +173,7 @@ string xboxPartitionTable(array<XboxPartition@>@ parts, bool secondDisk = false)
 
 // Writes the table at the start of the disk and a copy in its last sector. On the console, the partitions must then be
 // dismounted and formatted.
-bool writeXboxPartitions(XboxDisk@ disk, array<XboxPartition@>@ parts, bool secondDisk = false)
+bool writeXboxPartitions(Xbox::Disk@ disk, array<XboxPartition@>@ parts, bool secondDisk = false)
 {
     if (disk.sectorSize != 512)
         return false;
@@ -193,7 +193,7 @@ class FatxInfo
 }
 
 // Null if it isn't FATX.
-FatxInfo@ fatxInfo(XboxDisk@ disk, XboxPartition@ part)
+FatxInfo@ fatxInfo(Xbox::Disk@ disk, XboxPartition@ part)
 {
     string head = disk.read(part.start);
     if (head.length() < 16 || head.substr(0, 4) != "FATX")
@@ -211,7 +211,7 @@ FatxInfo@ fatxInfo(XboxDisk@ disk, XboxPartition@ part)
 
 // The system's formatter leaves a partition over 1 TB with no sectors a cluster: this puts it right, as its size
 // says it should be. On the console, dismount the partition first.
-bool fatxPutRightClusters(XboxDisk@ disk, XboxPartition@ part, uint clusterBytes)
+bool fatxPutRightClusters(Xbox::Disk@ disk, XboxPartition@ part, uint clusterBytes)
 {
     string head = disk.read(part.start);
     if (head.length() < 16 || head.substr(0, 4) != "FATX" || diskNumber(head, 8, 4) != 0)

@@ -31,11 +31,11 @@ class ConsoleScreen : Screen
         @card = machineCard(grid, "Board", Blue);
         machineFact(card, "Revision", "", xboxRevision());
         machineFact(card, "Video by", "", xboxEncoder());
-        machineFact(card, "Kernel", "", Xbox::text(XboxKernel));
+        machineFact(card, "Kernel", "", Xbox::text(Xbox::Text::Kernel));
         @card = machineCard(grid, "Identity", Blue);
-        machineFact(card, "Serial", "", Xbox::text(XboxSerial));
-        machineFact(card, "Sold for", "", Xbox::text(XboxRegion));
-        machineFact(card, "Video", "", Xbox::text(XboxVideo) + " on " + Xbox::text(XboxCable));
+        machineFact(card, "Serial", "", Xbox::text(Xbox::Text::Serial));
+        machineFact(card, "Sold for", "", Xbox::text(Xbox::Text::Region));
+        machineFact(card, "Video", "", Xbox::text(Xbox::Text::Video) + " on " + Xbox::text(Xbox::Text::Cable));
         @card = machineCard(grid, "Running", Blue);
         XboxRefurb@ refurb = xboxRefurb();
         machineFact(card, "Turned on", "", refurb !is null ? refurb.powerOns + " times" : "unknown");
