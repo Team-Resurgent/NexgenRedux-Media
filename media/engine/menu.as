@@ -1,5 +1,6 @@
 // The engine's own menus: the pause menu, the loading screen and the error screen.
-// The engine keeps what they do (the items, moving between them, choosing one); this file only draws them.
+// The engine keeps what they do (the items, moving between them, choosing one); this file draws them, and says which
+// item a mouse or finger is on.
 // A game restyles them by changing this file. If it is missing or breaks, they are drawn as plain text.
 
 Font@ big = Assets::font("engine:freesans.sfn", 34);
@@ -22,6 +23,20 @@ void drawPause(Canvas@ c, const string &in title, const array<string> &in items,
         if (lit) c.roundRect(middle - 176, y, 352, 52, 12, Color(0.22f, 0.45f, 0.9f));
         c.text(big, items[i], middle, y + 11, lit ? White : Color(0.75f, 0.8f, 0.88f), AlignCenter);
     }
+}
+
+// Which item is at x, y (720 high, width wide, as drawPause lays them out), or -1: for a mouse or a finger.
+int pauseItemAt(float width, uint count, float x, float y)
+{
+    float middle = width * 0.5f;
+    float top = (720 - (110 + float(count) * 62)) * 0.5f;
+    if (x < middle - 176 || x > middle + 176) return -1;
+    for (uint i = 0; i < count; i++)
+    {
+        float itemY = top + 76 + float(i) * 62;
+        if (y >= itemY && y < itemY + 52) return int(i);
+    }
+    return -1;
 }
 
 // While a screen's assets arrive. Most screens open at once: nothing is shown for those, so it doesn't flicker.
@@ -49,4 +64,16 @@ void drawError(Canvas@ c, const string &in title, const string &in error, const 
         if (int(i) == chosen) c.roundRect(70, y, 320, 52, 12, Color(0.8f, 0.25f, 0.28f));
         c.text(big, items[i], 94, y + 11);
     }
+}
+
+// The same for drawError's items.
+int errorItemAt(float width, uint count, float x, float y)
+{
+    if (x < 70 || x > 390) return -1;
+    for (uint i = 0; i < count; i++)
+    {
+        float itemY = 440 + float(i) * 62;
+        if (y >= itemY && y < itemY + 52) return int(i);
+    }
+    return -1;
 }

@@ -20,6 +20,9 @@ class InputScreen : Screen
     string recording = "";
     string status = "R records, S stops, P plays it back";
 
+    // The touches are shown here as they are, not taken by a pad drawn over them.
+    void onEnter() { Input::touchPad = TouchPadOff; }
+
     void update(float dt)
     {
         for (uint i = 0; i < actions.length(); i++)

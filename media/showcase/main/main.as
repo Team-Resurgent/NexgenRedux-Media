@@ -4,9 +4,10 @@ class MainScreen : Screen
 {
     Widget@ list;
     Widget@ status;
+    Widget@ menuRoom;   // room for the menu button a touch screen has in the corner
     Widget@ help;
     Widget@ underHelp;   // room for the on-screen pad's Back and Start, while it shows
-    bool helpForPad = false;
+    int helpFor = 0;   // 0 keys, 1 a pad, 2 a finger
     array<uint> tiles;      // indices of the screens on offer, in their order
     array<string> headings; // each category's heading, as it is written, and the category it is for
     array<string> headingFor;
@@ -28,6 +29,10 @@ class MainScreen : Screen
 
     void onEnter()
     {
+        // On a touch device with no pad, the demos are played with one drawn on the screen; the tiles here are tapped.
+        Input::touchPadStart = TouchPadFull;
+        Input::touchPad = TouchPadOff;
+
         for (uint i = 0; i < Screens::count; i++)
             if (Screens::id(i) != "main")
                 tiles.insertLast(i);
@@ -43,6 +48,8 @@ class MainScreen : Screen
         names.label("A showcase of the engine, " + App::version + ". Every tile is one script.", "small");
         @status = top.label("", "small");
         status.self = PlaceStart;
+        @menuRoom = top.space(64);
+        menuRoom.visible = Input::touchMenuShown;
         // One list, broken by a heading where each category starts: what only this machine has comes first, to test it.
         array<string> categories = { "This machine" };
         for (uint i = 0; i < tiles.length(); i++)
@@ -72,7 +79,7 @@ class MainScreen : Screen
             }
         }
         list.focus();
-        helpForPad = Input::usingPad || Input::touchPadShown;
+        helpFor = helpNow();
         @help = page.label(helpText(), "small");
         help.self = PlaceCenter;
         @underHelp = page.space(84);
@@ -117,18 +124,29 @@ class MainScreen : Screen
 
     string helpText()
     {
-        return helpForPad ? "A  open     Start  menu     Hold Back  menu from anywhere" : "Enter  open     Arrows  move     Escape  menu from anywhere";
+        if (helpFor == 1) return "A  open     Start  menu     Hold Back  menu from anywhere";
+        if (helpFor == 2) return "Tap a tile to open it     The button in the corner is the menu";
+        return "Enter  open     Arrows  move     Escape  menu from anywhere";
+    }
+
+    // A pad's buttons once one is used, or drawn on the screen; a finger's where only the menu button is; the keys' again
+    // once they are used.
+    int helpNow()
+    {
+        if (Input::usingPad || Input::touchPadShown) return 1;
+        return Input::touchMenuShown ? 2 : 0;
     }
 
     void update(float dt)
     {
-        // A pad's buttons once one is used, or drawn on the screen; the keys' again once they are used.
-        bool forPad = Input::usingPad || Input::touchPadShown;
-        if (forPad != helpForPad)
+        int now = helpNow();
+        if (now != helpFor)
         {
-            helpForPad = forPad;
+            helpFor = now;
             help.text = helpText();
         }
+        if (menuRoom.visible != Input::touchMenuShown)
+            menuRoom.visible = Input::touchMenuShown;
         if (underHelp.visible != Input::touchPadShown)
             underHelp.visible = Input::touchPadShown;
         status.text = App::platform + "  |  " + App::gpu + "  |  " + formatInt(int(App::fps + 0.5f)) + " fps";
