@@ -18,10 +18,10 @@ class TilesScreen : Screen
     void update(float dt)
     {
         t += dt;
-        if (Input::repeated("left")) cx = max(0, cx - 1);
-        if (Input::repeated("right")) cx = min(19, cx + 1);
-        if (Input::repeated("up")) cy = max(0, cy - 1);
-        if (Input::repeated("down")) cy = min(21, cy + 1);
+        if (Input::repeated("left") && cx > 0) cx--;
+        if (Input::repeated("right") && cx < 19) cx++;
+        if (Input::repeated("up") && cy > 0) cy--;
+        if (Input::repeated("down") && cy < 21) cy++;
         if (Input::held("accept")) Scene::setTile(placeOf(cx, cy), 2);
         if (Input::held("alternate")) Scene::setTile(placeOf(cx, cy), 3);
         if (Input::held("cancel")) Scene::setTile(placeOf(cx, cy), 1);
