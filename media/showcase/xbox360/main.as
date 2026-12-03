@@ -124,7 +124,10 @@ class Xbox360Screen : Screen
             bool here = Xbox360::signedIn(p);
             machinePut("who" + p, here ? Xbox360::playerName(p) : "Not signed in");
             int kind = Xbox360::padKind(p);
-            machinePut("pad" + p, kind < 0 ? "No pad" : uint(kind) < kinds.length() && kinds[kind] != "" ? kinds[kind] : "Pad kind " + kind);
+            string pad = kind < 0 ? "No pad" : uint(kind) < kinds.length() && kinds[kind] != "" ? kinds[kind] : "Pad kind " + kind;
+            if (kind >= 0)
+                pad += (Xbox360::padFlags(p) & 0x2) != 0 ? ", wireless" : ", wired";
+            machinePut("pad" + p, pad);
             if (pictures[p] is null && here)
             {
                 Pixels@ face = Xbox360::playerPicture(p);
