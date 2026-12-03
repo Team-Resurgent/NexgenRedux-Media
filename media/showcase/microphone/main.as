@@ -103,23 +103,26 @@ class MicrophoneScreen : Screen
         c.text(big, "Microphone", 60, 50, White);
         if (!there)
         {
-            c.text(font, "There is no microphone here: on a computer, one plugged in; on the original Xbox, a Communicator.", 60, 140, Gray);
+            c.text(font, "No microphone, or not allowed: plug one in, allow it on a phone, or a Communicator on an original Xbox.", 60, 140, Gray);
             return;
         }
         float level = Microphone::level;
         c.roundRect(60, 140, 1160, 36, 18, Color(0.12f, 0.15f, 0.22f));
         c.roundRect(60, 140, max(36, 1160 * min(level * 2, 1)), 36, 18, level > 0.4f ? Red : level > 0.15f ? Yellow : Green);
         c.text(font, "How loud it is now", 60, 190, Gray);
-        // What it heard, the last few seconds, the newest at the right.
-        c.roundRect(60, 240, 1160, 300, 16, Color(0.08f, 0.1f, 0.16f));
+        // What it heard, the last few seconds, the newest at the right. With a pad drawn on the screen, shorter, and the
+        // words above its Back and Start and clear of its d-pad.
+        bool pad = Input::touchPadShown;
+        float high = pad ? 230 : 300, below = pad ? 70 : 0, left = pad ? 210 : 60;
+        c.roundRect(60, 240, 1160, high, 16, Color(0.08f, 0.1f, 0.16f));
         for (uint i = 0; i < line.length(); i++)
         {
             float v = line[(lineAt + i) % line.length()];
-            float h = max(2, v * 280);
-            c.rect(70 + float(i) * 2.85f, 390 - h / 2, 2, h, keeping ? Red : Color(0.4f, 0.8f, 1));
+            float h = max(2, v * (high - 20));
+            c.rect(70 + float(i) * 2.85f, 240 + high / 2 - h / 2, 2, h, keeping ? Red : Color(0.4f, 0.8f, 1));
         }
-        c.text(font, said, 60, 570, keeping ? Red : White);
-        c.text(font, "Played back: " + voices[voice] + "     Left, right: another", 60, 620, Gray);
-        c.text(font, "Listening to: " + (which < 0 ? "the system's own" : microphones[which]) + (microphones.length() > 0 ? "     Up, down: another" : ""), 60, 660, Gray);
+        c.text(font, said, left, 570 - below, keeping ? Red : White);
+        c.text(font, "Played back: " + voices[voice] + "     Left, right: another", left, 615 - below - (pad ? 5 : 0), Gray);
+        c.text(font, "Listening to: " + (which < 0 ? "the system's own" : microphones[which]) + (microphones.length() > 0 ? "     Up, down: another" : ""), left, 660 - below - (pad ? 10 : 0), Gray);
     }
 }
