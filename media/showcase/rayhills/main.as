@@ -92,14 +92,14 @@ class RayHillsScreen : Screen
         c.roundRect(20, 20, 1000, 136, 12, Color(0, 0, 0, 0.5f));
         string how;
         if (!Space::canTrace)
-            how = "This GPU can't trace rays: shadow maps, as before. Rays need Vulkan, Direct3D 12 or Metal.";
+            how = "No ray tracing on this GPU: shadow maps instead";
         else if (Space::traced)
             how = "Traced: the sun " + formatFloat(suns[sun], "", 0, 1) + " degrees wide" + (occlusion ? ", corners darkened" : ", corners not darkened");
         else
             how = "Rasterised: shadow maps, as sharp near as far";
         c.text(big, "Traced Hills", 40, 30);
         c.text(font, how, 40, 76);
-        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: the sun's width    Left, right: corners" : "Another GPU may: --gpu, or the gpu setting";
+        string keys = Space::canTrace ? "Accept: rays " + (Space::rayTracing ? "off" : "on") + "    Up, down: the sun's width    Left, right: corners" : "Rays need a GPU that can trace them";
         c.text(font, keys + "    " + App::gpu + "  " + formatInt(int(App::fps + 0.5f)) + " fps", 40, 112);
     }
 }

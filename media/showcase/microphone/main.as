@@ -31,8 +31,16 @@ class MicrophoneScreen : Screen
         Microphone::stop();
     }
 
+    float retry = 0;
+
     void update(float dt)
     {
+        // Where the player is asked first (a phone), it is heard once they say yes.
+        if (!there && (retry += dt) > 1)
+        {
+            retry = 0;
+            there = Microphone::listen();
+        }
         if (Input::pressed("left")) voice = (voice + voices.length() - 1) % voices.length();
         if (Input::pressed("right")) voice = (voice + 1) % voices.length();
         // Which microphone: the system's own, then each there is, round and round.

@@ -86,6 +86,12 @@ class MainScreen : Screen
         underHelp.visible = Input::touchPadShown;
     }
 
+    // Whether this machine lacks what a screen is made to show off: it still opens, drawn the way it can be.
+    bool missing(uint screen)
+    {
+        return Screens::needs(screen) == "rays" && !Space::canTrace;
+    }
+
     void tile(Widget@ grid, uint screen)
     {
         Widget@ row = grid.button("", WidgetEvent(this.onOpen)).row(12);
@@ -100,7 +106,7 @@ class MainScreen : Screen
         Widget@ text = row.column(6);
         text.grow = 1;
         text.label(Screens::title(screen), "tile");
-        text.paragraph(Screens::description(screen), "small");
+        text.paragraph(missing(screen) ? "No ray tracing on this GPU: shown without it" : Screens::description(screen), "small");
     }
 
     // A category's heading: its name in bold, and a line in its colour on to the edge.
