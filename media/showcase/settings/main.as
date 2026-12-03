@@ -1,5 +1,5 @@
-// Volumes, bindings, whether the stick can move a pointer, whether pads rumble, and where rooms meet on the internet. The engine keeps
-// them between runs.
+// Volumes, bindings, whether the stick can move a pointer, whether pads rumble, and where rooms meet on the internet; on a
+// touch device the on-screen pad's size, how much of it shows, and its clicks too. The engine keeps them between runs.
 
 class SettingsScreen : Screen
 {
@@ -15,7 +15,11 @@ class SettingsScreen : Screen
 
     Widget@ placeField;
 
-    uint rows() { return 3 + actions.length() + 4; }
+    // The on-screen pad's rows, after the volumes, only where there is one.
+    uint touchRows() { return Input::touchDevice ? 3 : 0; }
+    uint firstAction() { return 3 + touchRows(); }
+    uint rows() { return firstAction() + actions.length() + 4; }
+    float rowHeight() { return touchRows() > 0 ? 31.0f : 40.0f; }
     uint pointerRow() { return rows() - 4; }
     uint rumbleRow() { return rows() - 3; }
     uint meetingRow() { return rows() - 2; }
@@ -89,13 +93,29 @@ class SettingsScreen : Screen
             if (Input::repeated("left")) setVolume(chosen, volume(chosen) - 0.05f);
             if (Input::repeated("right")) setVolume(chosen, volume(chosen) + 0.05f);
         }
+        else if (touchRows() > 0 && (chosen == 3 || chosen == 4))
+        {
+            // Size, 0.75 to 1.5, or how much shows, 0.2 to 1: seen as it changes.
+            float step = Input::repeated("left") ? -0.05f : Input::repeated("right") ? 0.05f : 0;
+            if (step != 0)
+            {
+                if (chosen == 3) Input::touchPadSize = Input::touchPadSize + step;
+                else Input::touchPadOpacity = Input::touchPadOpacity + step;
+                move.play(0.5f);
+            }
+        }
+        else if (chosen == 5 && touchRows() > 0 && (Input::pressed("accept") || Input::pressed("left") || Input::pressed("right")))
+        {
+            Input::touchClicks = !Input::touchClicks;
+            accept.play(0.7f);
+        }
         else if (Input::pressed("accept"))
         {
             if (chosen == rows() - 1)
                 Input::resetBindings();
             else
             {
-                Input::listen(actions[chosen - 3]);
+                Input::listen(actions[chosen - firstAction()]);
                 waiting = true;
             }
             accept.play(0.7f);
@@ -109,8 +129,8 @@ class SettingsScreen : Screen
         c.text(big, "Settings", 80, 26);
         for (uint i = 0; i < rows(); i++)
         {
-            float y = 90 + float(i) * 40 + (i >= 3 ? 12.0f : 0.0f);
-            if (i == chosen) c.roundRect(60, y - 3, 1160, 37, 10, Color(0.2f, 0.28f, 0.44f));
+            float y = 90 + float(i) * rowHeight() + (i >= 3 ? 12.0f : 0.0f) + (i >= firstAction() && touchRows() > 0 ? 12.0f : 0.0f);
+            if (i == chosen) c.roundRect(60, y - 3, 1160, rowHeight() - 3, 10, Color(0.2f, 0.28f, 0.44f));
             if (i < 3)
             {
                 c.text(font, volumes[i], 80, y);
@@ -119,6 +139,23 @@ class SettingsScreen : Screen
                 c.roundRect(420, y + 10, w < 12 ? 12 : w, 12, 6, Orange);
                 c.circle(420 + w, y + 16, 12, White);
                 c.text(font, formatInt(int(volume(i) * 100 + 0.5f)) + "%", 1190, y, White, AlignRight);
+            }
+            else if (i < firstAction())
+            {
+                array<string> names = { "Touch pad size", "Touch pad shows", "Clicks" };
+                c.text(font, names[i - 3], 80, y);
+                if (i == 5)
+                    c.text(font, Input::touchClicks ? "Felt as the pad is pressed, or something tapped" : "Off", 420, y, Color(0.75f, 0.85f, 1));
+                else
+                {
+                    float v = i == 3 ? (Input::touchPadSize - 0.75f) / 0.75f : (Input::touchPadOpacity - 0.2f) / 0.8f;
+                    c.roundRect(420, y + 10, 600, 12, 6, Color(0.17f, 0.19f, 0.27f));
+                    float w = 600 * v;
+                    c.roundRect(420, y + 10, w < 12 ? 12 : w, 12, 6, Orange);
+                    c.circle(420 + w, y + 16, 12, White);
+                    float shown = i == 3 ? Input::touchPadSize : Input::touchPadOpacity;
+                    c.text(font, formatInt(int(shown * 100 + 0.5f)) + "%", 1190, y, White, AlignRight);
+                }
             }
             else if (i == rows() - 1)
                 c.text(font, "Put the controls back", 80, y, Yellow);
@@ -139,7 +176,7 @@ class SettingsScreen : Screen
             }
             else
             {
-                string action = actions[i - 3];
+                string action = actions[i - firstAction()];
                 c.text(font, action, 80, y);
                 if (waiting && i == chosen)
                     c.text(font, "press a key or button...", 420, y, fade(Yellow, 0.6f + 0.4f * sin(App::time * 8)));
