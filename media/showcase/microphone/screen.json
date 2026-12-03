@@ -1,6 +1,6 @@
 {
   "title": "Microphone",
-  "description": "How loud it is, what it hears, and what it heard played back",
+  "description": "How loud it is, what it hears, and playing it back",
   "category": "Sound",
   "order": 66,
   "seconds": 8

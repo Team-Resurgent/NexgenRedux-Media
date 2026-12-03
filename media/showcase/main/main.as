@@ -4,6 +4,9 @@ class MainScreen : Screen
 {
     Widget@ list;
     Widget@ status;
+    Widget@ help;
+    Widget@ underHelp;   // room for the on-screen pad's Back and Start, while it shows
+    bool helpForPad = false;
     array<uint> tiles;      // indices of the screens on offer, in their order
     array<string> headings; // each category's heading, as it is written, and the category it is for
     array<string> headingFor;
@@ -69,8 +72,11 @@ class MainScreen : Screen
             }
         }
         list.focus();
-        Widget@ help = page.label(Input::usingPad ? "A  open     Start  menu     Hold Back  menu from anywhere" : "Enter  open     Arrows  move     Escape  menu from anywhere", "small");
+        helpForPad = Input::usingPad || Input::touchPadShown;
+        @help = page.label(helpText(), "small");
         help.self = PlaceCenter;
+        @underHelp = page.space(84);
+        underHelp.visible = Input::touchPadShown;
     }
 
     void tile(Widget@ grid, uint screen)
@@ -109,8 +115,22 @@ class MainScreen : Screen
 
     void onOpen(Widget@ w) { Screens::push(Screens::id(uint(w.tag))); }
 
+    string helpText()
+    {
+        return helpForPad ? "A  open     Start  menu     Hold Back  menu from anywhere" : "Enter  open     Arrows  move     Escape  menu from anywhere";
+    }
+
     void update(float dt)
     {
+        // A pad's buttons once one is used, or drawn on the screen; the keys' again once they are used.
+        bool forPad = Input::usingPad || Input::touchPadShown;
+        if (forPad != helpForPad)
+        {
+            helpForPad = forPad;
+            help.text = helpText();
+        }
+        if (underHelp.visible != Input::touchPadShown)
+            underHelp.visible = Input::touchPadShown;
         status.text = App::platform + "  |  " + App::gpu + "  |  " + formatInt(int(App::fps + 0.5f)) + " fps";
     }
 
