@@ -130,7 +130,9 @@ class SettingsScreen : Screen
         for (uint i = 0; i < rows(); i++)
         {
             float y = 90 + float(i) * rowHeight() + (i >= 3 ? 12.0f : 0.0f) + (i >= firstAction() && touchRows() > 0 ? 12.0f : 0.0f);
-            if (i == chosen) c.roundRect(60, y - 3, 1160, rowHeight() - 3, 10, Color(0.2f, 0.28f, 0.44f));
+            // Centred on the text's capitals, which are about 14.5 below where its line starts.
+            float bar = touchRows() > 0 ? rowHeight() - 1 : 37.0f;
+            if (i == chosen) c.roundRect(60, y + 14.5f - bar * 0.5f, 1160, bar, 10, Color(0.2f, 0.28f, 0.44f));
             if (i < 3)
             {
                 c.text(font, volumes[i], 80, y);
