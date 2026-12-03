@@ -46,9 +46,11 @@ class Xbox360Screen : Screen
 
         @grid = machineSection(body, "System", Blue);
         Widget@ card = machineCard(grid, "Console", Blue);
-        machineFact(card, "Kernel", "", "" + Xbox360::kernel);
-        machineFact(card, "Region", "", "" + Xbox360::region);
-        machineFact(card, "Video", "", "" + Xbox360::video);
+        machineFact(card, "Kernel", "", "" + Xbox360::text(Xbox360::Text::Kernel));
+        machineFact(card, "Region", "", "" + Xbox360::text(Xbox360::Text::Region));
+        machineFact(card, "Video", "", "" + Xbox360::text(Xbox360::Text::Video));
+        machineFact(card, "Cable", "", "" + Xbox360::text(Xbox360::Text::Cable));
+        machineFact(card, "Graphics", "", "" + Xbox360::text(Xbox360::Text::Graphics));
         @card = machineCard(grid, "Heat", Red);
         machineMeterFact(card, "Processor", "cpu");
         machineMeterFact(card, "Graphics", "gpu");
