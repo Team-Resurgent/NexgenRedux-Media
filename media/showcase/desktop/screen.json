@@ -2,7 +2,7 @@
   "title": "Desktop",
   "description": "File dialogs, notices, a voice and staying awake",
   "category": "This machine",
-  "platforms": "desktop",
+  "platforms": "desktop, web",
   "order": 5,
   "seconds": 5
 }
