@@ -1,14 +1,13 @@
-// A face made of morph targets, named as capture apps name them (ARKit's 52), so any head with those shapes can be
-// driven the same way. It lives on its own: it breathes, blinks, glances about and follows the pointer with its eyes.
-// Then it plays expressions from its file, or moves its mouth with what the microphone hears, or wears a mood you mix.
+// A face from Microsoft's Rocketbox people (MIT), with morph targets named as capture apps name them (ARKit's 52), so
+// any head with those shapes can be driven the same way. It lives on its own: it breathes, blinks, glances about and
+// follows the pointer with its eyes. Then it plays expressions from its file, or moves its mouth with what the
+// microphone hears, or wears a mood you mix.
 
 class FaceScreen : Screen
 {
     Font@ font = Assets::font("engine:freesans.sfn", 22);
     Font@ big = Assets::font("engine:freesans.sfn", 30);
     Entity@ head;
-    array<string> heads = { "shared:model/head.glb" };
-    uint which = 0;
     int mode = 0;            // 0 expressions, 1 your voice, 2 moods
     array<string> modes = { "Expressions from its file", "Talking with your voice", "A mood you mix" };
     array<string> moods = { "happy", "surprised", "angry", "sad" };
@@ -27,12 +26,6 @@ class FaceScreen : Screen
 
     void onEnter()
     {
-        // A head of your own beside it, if there is one: facecap, kept out of the repository, has the full 52.
-        array<string>@ own = Assets::list("asset:model");
-        for (uint i = 0; i < own.length(); i++)
-            if (own[i].findFirst(".glb") > 0)
-                heads.insertLast("asset:model/" + own[i]);
-
         Space::sky(Color(0.08f, 0.09f, 0.12f), Color(0.16f, 0.15f, 0.17f));
         Space::ambient(Color(0.34f, 0.36f, 0.42f), Color(0.18f, 0.15f, 0.14f));
         Space::sun(Vec3(-0.6f, 0.5f, 0.8f), Color(0.55f, 0.52f, 0.5f));
@@ -52,19 +45,12 @@ class FaceScreen : Screen
 
     void place()
     {
-        if (head !is null)
-            head.destroy();
         @head = Space::spawn(Vec3(0, 0, 0));
-        head.model(Assets::model(heads[which]));
+        head.model(Assets::model("shared:model/face.glb"));
     }
 
     void update(float dt)
     {
-        if (Input::pressed("alternate") && heads.length() > 1)
-        {
-            which = (which + 1) % heads.length();
-            place();
-        }
         if (Input::pressed("accept"))
         {
             mode = (mode + 1) % 3;
@@ -78,9 +64,8 @@ class FaceScreen : Screen
             return;
 
         // What drives the face.
-        // Its file's own animation: ours is "expressions"; facecap's is a captured performance.
-        if (!head.animate("expressions"))
-            head.animate("Key|Take 001|BaseLayer");
+        // Its file's own animation, "expressions".
+        head.animate("expressions");
         if (mode == 0)
             head.animationSpeed = 1;
         else
@@ -240,8 +225,6 @@ class FaceScreen : Screen
         string help = "Accept: what drives it   Its eyes follow the pointer";
         if (mode == 2)
             help += "   Up, down, left, right: the mood";
-        if (heads.length() > 1)
-            help += "   Alternate: another head";
         c.text(font, help, 40, 668);
     }
 }

@@ -51,7 +51,9 @@ Add a folder and it appears in the menu. How to write one is in the
 [guide](https://team-resurgent.github.io/NexgenRedux-Docs/guide.html).
 
 The sounds, music, covers and test pictures are made by `engine/tools/make_media.py` in NexgenRedux, and the models by `make_models.py`.
-The Dashboard's models and the Blades' pictures are from the first engine's skins.
+The Dashboard's models and the Blades' pictures are from the first engine's skins. The Face screen's head is
+Female_Adult_07 from Microsoft's [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) people (MIT); its sources
+and licence are in `source/rocketbox-female-adult-07`.
 
 ## Related repositories
 
