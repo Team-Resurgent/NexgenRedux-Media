@@ -306,7 +306,7 @@ class Level
         ground = int(all["ground"].number(1));
         across = int(all["across"].number(1));
         endless = ground == 3;
-        uint squares = uint(32) << uint(clamp(float(across), 0, 3));
+        uint squares = uint(32) << uint(clamp(float(across), 1, 3));   // land is a whole even number of 32-square chunks
         if (endless)
             Space::endlessLand(7, 2, 9, 0.45f, App::freeKilobytes > 0 && App::freeKilobytes < 64000 ? 3 : 4);
         else if (ground == 0)

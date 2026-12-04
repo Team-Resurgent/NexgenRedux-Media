@@ -113,8 +113,8 @@ class EditorScreen : Screen
     array<Entity@> thrown;
     int chosen = -1, under = -1;
     int ground = 0, hour = 0, tool = 0;
-    array<string> acrosses = { "64 m", "128 m", "256 m", "512 m" };
-    int across = 1;            // of those
+    array<string> acrosses = { "128 m", "256 m", "512 m" };
+    int across = 1;            // 32 squares doubled so many times, 1 to 3: the first of those
     bool edges = true;
     Json sky;                  // what is different from the time of day's own
     Json hud;                  // what is shown over Play
@@ -311,7 +311,7 @@ class EditorScreen : Screen
         bool small = App::freeKilobytes > 0 && App::freeKilobytes < 64000;
         if (small)
             acrosses.removeLast();
-        @acrossChoice = things.choice(acrosses, across, WidgetEvent(this.onAcross));
+        @acrossChoice = things.choice(acrosses, across - 1, WidgetEvent(this.onAcross));
         @edgeToggle = things.toggle("Walls at its edge", true, WidgetEvent(this.onEdges));
         things.toggle("Snap", true, WidgetEvent(this.onSnap));
         things.toggle("Wireframe", false, WidgetEvent(this.onLines));
@@ -843,7 +843,7 @@ class EditorScreen : Screen
             add(listed[uint(w.chosen)]);
     }
     void onWay(Widget@ w) { way = (way + 1) % int(ways.length()); w.text = ways[uint(way)]; }
-    void onAcross(Widget@ w) { across = w.chosen; landText = ""; land(); place(); changed("across"); }
+    void onAcross(Widget@ w) { across = w.chosen + 1; landText = ""; land(); place(); changed("across"); }
     // How thick the grass grows where the land is green.
     Widget@ grassChoice;
     array<string> grassNames = { "No grass", "Some grass", "Grass", "Thick grass" };
@@ -1218,7 +1218,7 @@ class EditorScreen : Screen
         chosen = -1;
         ground = int(clamp(float(all["ground"].number()), 0, 3));
         hour = int(clamp(float(all["hour"].number()), 0, 2));
-        across = int(clamp(float(all["across"].number(1)), 0, float(acrosses.length()) - 1));
+        across = int(clamp(float(all["across"].number(1)), 1, float(acrosses.length())));
         edges = all["edges"].flag(true);
         grassAt = 0;
         for (uint i = 0; i < grassAmounts.length(); i++)
@@ -1228,7 +1228,7 @@ class EditorScreen : Screen
         Json empty;
         sky.copy(all["sky"].isNull ? empty : all["sky"]);
         groundChoice.chosen = ground;
-        acrossChoice.chosen = across;
+        acrossChoice.chosen = across - 1;
         acrossChoice.enabled = ground != 3;
         hud.copy(all["hud"].isNull ? empty : all["hud"]);
         edgeToggle.checked = edges;

@@ -40,10 +40,16 @@ class WebScreen : Screen
             uint at = 0;
             for (int i = 0; i < 6; i++)
             {
-                int found = text.findFirst("\"message\":\"", at);
+                // "message": then its text, with or without a space between (a browser is sent it spaced out).
+                int found = text.findFirst("\"message\":", at);
                 if (found < 0)
                     break;
-                at = uint(found) + 11;
+                at = uint(found) + 10;
+                while (at < text.length() && text[at] == 32)
+                    at++;
+                if (at >= text.length() || text[at] != 34)
+                    continue;
+                at++;
                 int end = text.findFirst("\"", at);
                 int line = text.findFirst("\\n", at);
                 if (line > 0 && line < end)
@@ -79,7 +85,7 @@ class WebScreen : Screen
             c.rectLine(40, 400, 360, 203, 2, Color(1, 1, 1, 0.3f));
         }
         else if (picture !is null)
-            c.text(font, "A picture is on its way", 60, 480, Color(0.5f, 0.55f, 0.65f));
+            c.text(font, picture.failed ? "The picture could not be had" : "A picture is on its way", 60, 480, Color(0.5f, 0.55f, 0.65f));
         c.roundRect(430, 100, 810, 520, 16, Color(0, 0, 0, 0.4f));
         if (request is null)
             c.text(font, "Accept: ask", 835, 340, Color(0.6f, 0.65f, 0.75f), AlignCenter);
