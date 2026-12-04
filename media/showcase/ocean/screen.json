@@ -1,0 +1,8 @@
+{
+  "title": "Ocean",
+  "description": "Open sea from the wind, by FFT, with boats riding it",
+  "category": "3D",
+  "order": 204,
+  "demo": "wait:5 right wait:5 right wait:5",
+  "seconds": 16
+}
