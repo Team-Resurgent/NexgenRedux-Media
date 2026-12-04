@@ -1,0 +1,8 @@
+{
+  "title": "Cloth",
+  "description": "A flag in the wind, a sheet dropped on things, a curtain",
+  "category": "3D",
+  "order": 217,
+  "demo": "wait:5 right wait:5 right wait:5",
+  "seconds": 16
+}
