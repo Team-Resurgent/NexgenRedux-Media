@@ -1,0 +1,8 @@
+{
+  "title": "Planet",
+  "description": "A whole world: from orbit down to its mountains",
+  "category": "3D",
+  "order": 222,
+  "demo": "wait:8 accept wait:16 accept wait:8",
+  "seconds": 33
+}
