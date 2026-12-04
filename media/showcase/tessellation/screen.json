@@ -1,0 +1,8 @@
+{
+  "title": "Tessellation",
+  "description": "Triangles cut into more near the eye, pushed out by heights",
+  "category": "3D",
+  "order": 216,
+  "demo": "wait:3 alternate wait:2.5 alternate accept wait:1.5 accept wait:1 left:0.8 wait:2",
+  "seconds": 12
+}
