@@ -1,0 +1,8 @@
+{
+  "title": "Morphs",
+  "description": "Shapes a model is pulled toward by weights",
+  "category": "3D",
+  "order": 214,
+  "demo": "wait:1.5 down wait:0.3 right:1 wait:0.5 down right:1.2 wait:0.6 accept wait:2.5",
+  "seconds": 10
+}

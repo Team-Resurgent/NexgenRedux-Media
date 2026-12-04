@@ -1,0 +1,8 @@
+{
+  "title": "Face",
+  "description": "A head that blinks, looks, emotes and talks as you do",
+  "category": "3D",
+  "order": 215,
+  "demo": "wait:4 accept wait:3 accept wait:1 right:0.6 wait:1 down right:0.6 wait:1.5",
+  "seconds": 13
+}
