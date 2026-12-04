@@ -1,0 +1,8 @@
+{
+  "title": "Haze",
+  "description": "Sun shafts in a dusty barn, spotlights in smoke",
+  "category": "3D",
+  "order": 220,
+  "demo": "wait:7 accept wait:7",
+  "seconds": 15
+}
