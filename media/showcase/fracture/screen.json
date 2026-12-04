@@ -1,0 +1,8 @@
+{
+  "title": "Fracture",
+  "description": "A wall, a pane and crates broken into pieces",
+  "category": "3D",
+  "order": 218,
+  "demo": "wait:5 right wait:5 right wait:5",
+  "seconds": 16
+}
