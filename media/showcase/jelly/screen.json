@@ -1,0 +1,8 @@
+{
+  "title": "Jelly",
+  "description": "Soft bodies: jellies, a soft pile, a poke, a bounce",
+  "category": "3D",
+  "order": 223,
+  "demo": "wait:8 right wait:8 right wait:8",
+  "seconds": 25
+}
