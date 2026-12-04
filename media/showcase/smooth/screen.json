@@ -1,0 +1,8 @@
+{
+  "title": "Smooth",
+  "description": "Fences and wires, smoothed four ways",
+  "category": "3D",
+  "order": 221,
+  "demo": "wait:5 accept wait:4 accept wait:4 accept wait:5",
+  "seconds": 19
+}
