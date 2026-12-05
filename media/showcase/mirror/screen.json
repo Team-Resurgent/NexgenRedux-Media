@@ -1,0 +1,8 @@
+{
+  "title": "Reflection Boxes",
+  "description": "A polished room that shows itself in what shines",
+  "category": "3D",
+  "order": 199,
+  "demo": "wait:5 accept wait:3 accept wait:3",
+  "seconds": 12
+}
