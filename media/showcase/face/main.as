@@ -27,7 +27,7 @@ class FaceScreen : Screen
     void onEnter()
     {
         Space::sky(Color(0.08f, 0.09f, 0.12f), Color(0.16f, 0.15f, 0.17f));
-        Space::ambient(Color(0.34f, 0.36f, 0.42f), Color(0.18f, 0.15f, 0.14f));
+        Space::ambient(Color(0.26f, 0.28f, 0.33f), Color(0.14f, 0.12f, 0.11f));
         Space::sun(Vec3(-0.6f, 0.5f, 0.8f), Color(0.55f, 0.52f, 0.5f));
         // A portrait's lights: a warm key from one side, a cool rim from behind the other.
         Entity@ key = Space::spawn(Vec3(0.55f, 0.35f, 0.75f));
@@ -35,6 +35,10 @@ class FaceScreen : Screen
         key.spotlight(Color(1.6f, 1.45f, 1.25f), 4, 40, 0.6f, true);
         Entity@ rim = Space::spawn(Vec3(-0.6f, 0.4f, -0.5f));
         rim.light(Color(0.5f, 0.7f, 1.1f), 2);
+        // And a softbox for fill on the other side of her face, broad and shadowless.
+        Entity@ fill = Space::spawn(Vec3(-0.75f, 0.15f, 0.85f));
+        fill.face(Vec3(0.75f, -0.15f, -0.85f));
+        fill.panelLight(Color(0.5f, 0.5f, 0.53f), 0.6f, 0.9f, 4);
         place();
     }
 
@@ -215,14 +219,14 @@ class FaceScreen : Screen
         }
         if (mode == 2)
         {
-            c.roundRect(24, 76, 330, 30 * float(moods.length()) + 22, 14, Color(0, 0, 0, 0.45f));
+            c.roundRect(24, 76, 390, 30 * float(moods.length()) + 22, 14, Color(0, 0, 0, 0.45f));
             for (uint i = 0; i < moods.length(); i++)
             {
                 float y = 88 + 30 * float(i);
                 Color tint = i == chosen ? Color(1, 0.85f, 0.4f) : Color(0.9f, 0.9f, 0.9f);
                 c.text(font, moods[i], 44, y - 4, tint);
-                c.roundRect(150, y + 4, 180, 10, 4, Color(1, 1, 1, 0.15f));
-                c.roundRect(150, y + 4, 4 + 176 * mood[i], 10, 4, tint);
+                c.roundRect(210, y + 4, 180, 10, 4, Color(1, 1, 1, 0.15f));
+                c.roundRect(210, y + 4, 4 + 176 * mood[i], 10, 4, tint);
             }
         }
         c.roundRect(20, 660, c.width - 40, 42, 12, Color(0, 0, 0, 0.45f));
