@@ -55,7 +55,8 @@ array<Entity@>@ shatter(Entity@ thing, uint pieces = 8, Vec3 hit = Vec3(), float
         Entity@ e = Space::spawn(middle + turn * centre);
         e.orientation = turn;
         e.mesh(mesh);
-        e.convex(16);
+        // Each piece is convex already: one hull, not split.
+        e.convex(16, 1);
         e.mass = max(volume, share * 0.25f) * density;
         e.gravity = 1;
         e.friction = 0.7f;
