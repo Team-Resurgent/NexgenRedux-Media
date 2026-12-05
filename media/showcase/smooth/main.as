@@ -9,7 +9,8 @@ class SmoothScreen : Screen
     array<Entity@> walkers;
     Antialias before;
     int mode = 2;
-    float t = 0;
+    float t = 0, turn = 0;
+    Entity@ runner;
 
     void onEnter()
     {
@@ -94,6 +95,10 @@ class SmoothScreen : Screen
             r.animate("walk");
             walkers.insertLast(r);
         }
+        // Something quick, to see it blurred by its own motion.
+        @runner = Space::spawn(Vec3(0, 0.6f, 9));
+        runner.shape(SolidSphere, Color(0.95f, 0.35f, 0.2f));
+        runner.size = Vec3(1.2f, 1.2f, 1.2f);
         show();
     }
 
@@ -105,7 +110,8 @@ class SmoothScreen : Screen
     void show()
     {
         Window::antialias = mode == 0 ? AntialiasOff : mode == 1 ? AntialiasFxaa : AntialiasTaa;
-        Space::motionBlur = mode == 3 ? 1.0f : 0.0f;
+        Space::motionBlur = mode >= 3 ? 1.0f : 0.0f;
+        Space::objectMotion = mode != 3;
     }
 
     void update(float dt)
@@ -113,7 +119,7 @@ class SmoothScreen : Screen
         t += dt;
         if (Input::pressed("accept"))
         {
-            mode = (mode + 1) % 4;
+            mode = (mode + 1) % 5;
             show();
         }
         for (uint i = 0; i < walkers.length(); i++)
@@ -122,9 +128,13 @@ class SmoothScreen : Screen
             walkers[i].place = Vec3(cos(a) * 7, 0, sin(a) * 7);
             walkers[i].angles = Vec3(0, -a * 57.3f, 0);
         }
-        // A slow turn round the yard; quicker with motion blur, to see it.
-        float speed = mode == 3 ? 0.6f : 0.12f;
-        float c = t * speed;
+        float b = t * 1.6f;
+        runner.place = Vec3(sin(b) * 9, 0.6f, cos(b) * 9);
+        runner.angles = Vec3(b * 57.3f * 7.5f, b * 57.3f, 0);
+        // A slow turn round the yard; quicker with motion blur, to see it; still, when what blurs is what moves.
+        if (mode != 4)
+            turn += dt * (mode == 3 ? 0.6f : 0.12f);
+        float c = turn;
         Space::camera(Vec3(sin(c) * 11, 2.2f, cos(c) * 11), Vec3(0, 2.5f, 0), 60);
     }
 
@@ -133,7 +143,8 @@ class SmoothScreen : Screen
         c.designHeight(720);
         Space::draw(c);
         array<string> names = { "None: edges crawl and wires break up", "FXAA: a pass over the finished picture",
-                                "Over time (TAA): each frame nudged, last frame taken in", "Over time, with motion blur as the camera turns" };
+                                "Over time (TAA): each frame nudged, last frame taken in", "Over time, with motion blur as the camera turns",
+                                "Motion blur on what moves by itself: objectMotion" };
         c.roundRect(20, 20, 860, 96, 12, Color(0, 0, 0, 0.45f));
         c.text(font, names[mode], 40, 32);
         c.text(font, "Accept: next way", 40, 72);

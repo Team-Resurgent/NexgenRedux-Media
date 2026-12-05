@@ -1,8 +1,8 @@
 {
   "title": "Smooth",
-  "description": "Fences and wires, smoothed four ways",
+  "description": "Fences and wires smoothed; blur by camera and motion",
   "category": "3D",
   "order": 221,
-  "demo": "wait:5 accept wait:4 accept wait:4 accept wait:5",
-  "seconds": 19
+  "demo": "wait:5 accept wait:4 accept wait:4 accept wait:4 accept wait:4",
+  "seconds": 22
 }

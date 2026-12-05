@@ -1,0 +1,8 @@
+{
+  "title": "Wet street",
+  "description": "Reflections, the sky in them, puddles and rain",
+  "category": "3D",
+  "order": 224,
+  "demo": "wait:3 accept wait:3 accept wait:3 accept wait:3 accept wait:5",
+  "seconds": 18
+}
