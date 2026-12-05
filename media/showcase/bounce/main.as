@@ -2,7 +2,8 @@
 // room (kept with the screen in light.json; Up finds them again, a few each frame), the light from all round lights each thing by those near it: the room is darker than the open air,
 // lit by the sunny patch on the floor, and what is near the red wall is redder, and near the green wall greener, the
 // dancers too as they move. Accept turns them off, to see the room lit by the sky's and the ground's light everywhere,
-// as it was without.
+// as it was without. Where the GPU can, each pixel is lit by the probes round it, so the floor reddens only by the red
+// wall; Down lights each thing by those round its middle instead, as the Xboxes do.
 
 class BounceScreen : Screen
 {
@@ -77,6 +78,10 @@ class BounceScreen : Screen
         {
             Space::lightProbes = !Space::lightProbes;
         }
+        if (Input::pressed("down"))
+        {
+            Space::lightProbesEachPixel = !Space::lightProbesEachPixel;
+        }
         if (Input::pressed("up") && !Space::lightBaking)
         {
             bake();
@@ -96,10 +101,11 @@ class BounceScreen : Screen
         else if (Space::lightProbeCount == 0)
             said = "This GPU can't find light probes: the sky's and the ground's light everywhere";
         else if (Space::lightProbes)
-            said = Space::lightProbeCount + " light probes: the light that bounces in, redder by the red wall";
+            said = Space::lightProbeCount + " light probes, " + (Space::lightProbesInPixels ? "each pixel" : "each thing") + " lit by those round it: redder by the red wall";
         else
             said = "No light probes: the sky's and the ground's light everywhere";
         c.text(font, said, 40, 32);
-        c.text(font, "Accept: light probes " + (Space::lightProbes ? "off" : "on") + "    Up: find them again", 40, 72);
+        string down = Space::lightProbesInPixels ? "    Down: each thing" : Space::lightProbesEachPixel ? "" : "    Down: each pixel";
+        c.text(font, "Accept: light probes " + (Space::lightProbes ? "off" : "on") + "    Up: find them again" + down, 40, 72);
     }
 }
