@@ -138,8 +138,8 @@ class FaceScreen : Screen
         head.morph("jawOpen", s * 0.5f);
         head.morph("eyeWide_R", max(s, r * 0.45f));
         head.morph("browOuterUp_L", s);
-        head.morph("browOuterUp_R", max(s, r));
-        head.morph("browInnerUp", max(max(s, d * 0.9f), r * 0.25f));
+        head.morph("browOuterUp_R", max(s, r * 1.6f));   // past all of the shape: higher than it goes
+        head.morph("browInnerUp", max(max(s, d * 0.9f), r * 0.35f));
         head.morph("browDown_L", max(a, r * 0.85f));
         head.morph("browDown_R", a);
         head.morph("eyeWide_L", s);
