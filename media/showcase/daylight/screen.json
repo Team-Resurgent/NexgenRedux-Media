@@ -1,0 +1,8 @@
+{
+  "title": "Daylight",
+  "description": "A room's light found again as the sun goes round",
+  "category": "3D",
+  "order": 200,
+  "demo": "wait:12 accept wait:6 accept wait:6",
+  "seconds": 24
+}
