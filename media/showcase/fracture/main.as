@@ -14,6 +14,8 @@ class FractureScreen : Screen
     array<Entity@> things, whole;
     array<Color> colors;
     Entity@ ball;
+    // The original Xbox breaks things into fewer pieces, kept for less long: each piece is a body of its own.
+    bool og = App::platform == "Original Xbox";
 
     void onEnter()
     {
@@ -110,7 +112,7 @@ class FractureScreen : Screen
         array<Entity@>@ bits = shatter(e, pieces, at, push, c, Color(min(1.0f, c.r * 1.2f + 0.15f), min(1.0f, c.g * 1.2f + 0.15f), min(1.0f, c.b * 1.2f + 0.15f)));
         for (uint k = 0; k < bits.length(); k++)
         {
-            bits[k].lifetime = 9;
+            bits[k].lifetime = og ? 4 : 9;
             things.insertLast(bits[k]);
         }
     }
@@ -138,9 +140,9 @@ class FractureScreen : Screen
         {
             Entity@ e = whole[i];
             if (ball !is null && touches(e, ball.place, ball.size.x * 0.5f))
-                breakOne(i, ball.place, scene == 1 ? 26 : 8, scene == 1 ? 1.2f : 3);
+                breakOne(i, ball.place, scene == 1 ? (og ? 12 : 26) : (og ? 5 : 8), scene == 1 ? 1.2f : 3);
             else if (scene == 2 && e.place.y < 0.75f && e.motion.y < -3)
-                breakOne(i, e.place - Vec3(0, 0.4f, 0), 10, 3);
+                breakOne(i, e.place - Vec3(0, 0.4f, 0), og ? 6 : 10, 3);
         }
 
         turn += dt * 0.12f;
