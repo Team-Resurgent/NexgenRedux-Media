@@ -1,0 +1,8 @@
+{
+  "title": "Light Probes",
+  "description": "A room lit by the light that bounces in from outside",
+  "category": "3D",
+  "order": 198,
+  "demo": "wait:5 accept wait:3 accept wait:3",
+  "seconds": 12
+}
