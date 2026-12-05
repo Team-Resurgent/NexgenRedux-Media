@@ -10,7 +10,7 @@ class OceanScreen : Screen
     array<float> chop = { 0.7f, 1.1f, 1.6f };   // a stronger wind's crests sharper, so more of them break
     array<string> names = { "A breeze", "A fresh wind", "A gale" };
     uint wind = 1;
-    float shownFor = 0, turn = 0.4f;
+    float shownFor = 0, turn = 0.4f, lift = 1.2f;   // the camera higher in a stronger wind, rising and falling to it
     array<Entity@> boats;
     array<float> headings, speeds;
 
@@ -84,7 +84,8 @@ class OceanScreen : Screen
         turn += dt * 0.12f;
         Vec3 middle = boats[0].place;
         Vec3 eye = middle + Vec3(sin(turn) * 16, 0, cos(turn) * 16);
-        eye.y = max(Space::waterHeight(eye.x, eye.z), 0) + 3.5f + wind * 1.2f;
+        lift += (wind * 1.2f - lift) * min(1.0f, dt * 2.5f);
+        eye.y = max(Space::waterHeight(eye.x, eye.z), 0) + 3.5f + lift;
         Space::camera(eye, middle + Vec3(0, 1.5f, 0), 60);
     }
 
