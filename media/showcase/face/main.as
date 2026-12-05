@@ -10,8 +10,8 @@ class FaceScreen : Screen
     Entity@ head;
     int mode = 0;            // 0 expressions, 1 your voice, 2 moods
     array<string> modes = { "Expressions from its file", "Talking with your voice", "A mood you mix" };
-    array<string> moods = { "happy", "surprised", "angry", "sad" };
-    array<float> mood(4);
+    array<string> moods = { "happy", "surprised", "angry", "sad", "one brow raised" };
+    array<float> mood(5);
     uint chosen = 0;
     bool hearing = false;
 
@@ -130,23 +130,26 @@ class FaceScreen : Screen
             chosen = (chosen + moods.length() - 1) % moods.length();
         if (abs(Input::move.x) > 0.2f)
             mood[chosen] = clamp(mood[chosen] + Input::move.x * dt * 1.5f, 0, 1);
-        float h = mood[0], s = mood[1], a = mood[2], d = mood[3];
+        float h = mood[0], s = mood[1], a = mood[2], d = mood[3], r = mood[4];
         head.morph("mouthSmile_L", h);
         head.morph("mouthSmile_R", h);
         head.morph("cheekSquint_L", h * 0.5f);
         head.morph("cheekSquint_R", h * 0.5f);
         head.morph("jawOpen", s * 0.5f);
-        head.morph("eyeWide_L", s);
         head.morph("eyeWide_R", s);
-        head.morph("browOuterUp_L", s);
+        head.morph("browOuterUp_L", max(s, r));
         head.morph("browOuterUp_R", s);
-        head.morph("browInnerUp", max(s, d * 0.9f));
+        head.morph("browInnerUp", max(max(s, d * 0.9f), r * 0.25f));
         head.morph("browDown_L", a);
-        head.morph("browDown_R", a);
+        head.morph("browDown_R", max(a, r * 0.85f));
+        head.morph("eyeWide_L", max(s, r * 0.45f));
+        head.morph("mouthPress_L", r * 0.35f);
+        head.morph("mouthPress_R", r * 0.35f);
+        head.morph("mouthLeft", r * 0.2f);
         head.morph("noseSneer_L", a * 0.6f);
         head.morph("noseSneer_R", a * 0.6f);
         head.morph("eyeSquint_L", max(a, h) * 0.4f);
-        head.morph("eyeSquint_R", max(a, h) * 0.4f);
+        head.morph("eyeSquint_R", max(max(a, h) * 0.4f, r * 0.55f));
         head.morph("mouthFrown_L", max(a * 0.5f, d * 0.8f));
         head.morph("mouthFrown_R", max(a * 0.5f, d * 0.8f));
     }
