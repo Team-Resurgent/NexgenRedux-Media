@@ -203,6 +203,7 @@ class FaceScreen : Screen
         c.designHeight(720);
         Space::camera(Vec3(0.05f, 0.03f, 0.62f), Vec3(0, -0.005f, 0), 30);
         Space::focus(0.6f, 0.08f, 6, 0.4f);
+        Space::skinScatter(1, 0.004f);   // light under her skin, so its shadows' edges glow
         Space::draw(c);
         c.roundRect(24, 22, 470, 46, 14, Color(0, 0, 0, 0.45f));
         c.text(big, modes[mode], 42, 28);
