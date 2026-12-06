@@ -1,0 +1,8 @@
+{
+  "title": "Floors",
+  "description": "Ways up ramps and stairs, over and under floors",
+  "category": "3D",
+  "order": 211,
+  "demo": "wait:5 accept wait:4 alternate wait:4 alternate wait:2",
+  "seconds": 16
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Borrowed moves",
+  "description": "One model's animations on another of other bones",
+  "category": "3D",
+  "order": 209,
+  "demo": "wait:2.5 right:0.1 wait:2.5 right:0.1 wait:2.5 right:0.1 wait:2 accept wait:2 accept right:0.1 wait:2",
+  "seconds": 16
+}
