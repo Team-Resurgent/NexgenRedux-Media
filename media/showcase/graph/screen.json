@@ -1,0 +1,8 @@
+{
+  "title": "Animation graph",
+  "description": "States that change by themselves, mixed by way, steps",
+  "category": "3D",
+  "order": 207,
+  "demo": "wait:1.5 up:1.6 left:1.4 down:1.2 right:1.4 wait:0.6 accept wait:1.2 up:0.5 accept wait:1.4 alternate wait:2.4 up+left:1.2 wait:1",
+  "seconds": 16
+}
