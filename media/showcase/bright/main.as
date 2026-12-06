@@ -1,6 +1,7 @@
 // Light brighter than white. Glowing balls many times brighter than their colours spill light and roll off softly
 // toward white instead of being cut off flat; with Alternate, the same drawn the old way to compare. And particles
 // kept and moved on the GPU: fireflies swirling round, mist low down, and with Accept, a hundred thousand sparks.
+// With Fire, on a display in HDR, the screen is sent as HDR10: the balls shine brighter than white itself.
 
 class BrightScreen : Screen
 {
@@ -52,18 +53,28 @@ class BrightScreen : Screen
             Space::burst("sparks", Vec3(0, 3, 0), 100000);
         if (Input::pressed("alternate"))
             Space::hdr = !Space::hdr;
+        if (Input::pressed("fire"))
+            Window::hdr10 = !Window::hdr10;
         float c = t * 0.08f;
         Space::camera(Vec3(sin(c) * 14, 5, cos(c) * 14), Vec3(0, 1.8f, 0));
+    }
+
+    void onLeave()
+    {
+        Window::hdr10 = false;
     }
 
     void draw(Canvas@ c)
     {
         c.designHeight(720);
         Space::draw(c);
-        c.roundRect(20, 20, 900, 96, 12, Color(0, 0, 0, 0.45f));
+        c.roundRect(20, 20, 900, 136, 12, Color(0, 0, 0, 0.45f));
         string how = !Space::floatPictures ? "This GPU has no float pictures: drawn as before, particles on the CPU" :
                      Space::hdr ? "Light brighter than white, brought back softly; particles on the GPU" : "The old way: cut off at white";
         c.text(font, how, 40, 32);
         c.text(font, "Accept: a hundred thousand sparks" + (!Space::floatPictures ? "" : "    Alternate: " + (Space::hdr ? "the old way" : "brighter than white")), 40, 72);
+        string hdr10 = Window::hdr10 ? "HDR10: white " + int(Window::paperWhite) + " nits, the brightest " + int(Window::peakBrightness) + "    Fire: off"
+                     : Window::canHdr10 ? "Fire: HDR10, up to " + int(Window::peakBrightness) + " nits" : "This display isn't in HDR";
+        c.text(font, hdr10, 40, 112);
     }
 }
