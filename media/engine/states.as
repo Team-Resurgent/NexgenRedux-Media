@@ -42,6 +42,7 @@ class AnimationState
     string byY;        // on a plane, the value up it
     array<float> marks;      // points of its animation, 0 to 1
     array<string> markNames;
+    Vec2 place;              // where an editor draws it; nothing else minds
 }
 
 class AnimationCondition
@@ -91,6 +92,7 @@ class AnimationStates
     private array<string> names;     // values the game sets
     private array<float> values;
     private array<bool> triggers;    // used up by the change they make
+    string first;              // the state started in, as start() or the file says
     private float change = 0.25f;
     private bool started = false;   // its animation has begun: asking again for one that has finished would start it again
     private float phase = 0;        // how far through its animation it was at the last update
@@ -196,7 +198,14 @@ class AnimationStates
         enter(name, seconds);
     }
 
-    void start(const string &in name) { jump(name, 0); }
+    void start(const string &in name)
+    {
+        first = name;
+        jump(name, 0);
+    }
+
+    // Where a file read says to start, or the first state.
+    void start() { start(first.isEmpty() && states.length() > 0 ? states[0].name : first); }
 
     // There by the shortest way along links. False if there is none; asking again for where it is going does nothing.
     bool travel(const string &in name)
@@ -359,4 +368,157 @@ class AnimationStates
         if (entered !is null)
             entered(name);
     }
+
+    // The graph as JSON, to keep and read again: Assets::write("asset:robot-moves.json", moves.text()). What it is
+    // doing now isn't kept, nor the values the game sets.
+    string text() const
+    {
+        Json@ j = Json();
+        if (!first.isEmpty())
+            j.set("start", first);
+        Json@ all = Json();
+        for (uint i = 0; i < states.length(); i++)
+        {
+            const AnimationState@ st = states[i];
+            Json@ one = Json();
+            one.set("name", st.name);
+            if (st.blend.length() > 0)
+            {
+                Json@ names = Json();
+                Json@ at = Json();
+                for (uint k = 0; k < st.blend.length(); k++)
+                {
+                    names.add(st.blend[k]);
+                    if (st.atPlane.length() > k)
+                    {
+                        Json@ p = Json();
+                        p.add(st.atPlane[k].x);
+                        p.add(st.atPlane[k].y);
+                        at.add(p);
+                    }
+                    else if (st.at.length() > k)
+                        at.add(st.at[k]);
+                }
+                one.set("blend", names);
+                one.set("at", at);
+                one.set("by", st.by);
+                if (st.atPlane.length() > 0)
+                    one.set("byY", st.byY);
+            }
+            else
+            {
+                if (st.animation != st.name)
+                    one.set("animation", st.animation);
+                if (!st.loop)
+                    one.set("loop", false);
+                if (!st.next.isEmpty())
+                    one.set("next", st.next);
+            }
+            if (st.marks.length() > 0)
+            {
+                Json@ marks = Json();
+                for (uint k = 0; k < st.marks.length(); k++)
+                {
+                    Json@ m = Json();
+                    m.add(st.marks[k]);
+                    m.add(st.markNames[k]);
+                    marks.add(m);
+                }
+                one.set("marks", marks);
+            }
+            Json@ place = Json();
+            place.add(st.place.x);
+            place.add(st.place.y);
+            one.set("place", place);
+            all.add(one);
+        }
+        j.set("states", all);
+        Json@ ways = Json();
+        for (uint i = 0; i < links.length(); i++)
+        {
+            const AnimationLink@ l = links[i];
+            Json@ one = Json();
+            one.set("from", l.from);
+            one.set("to", l.to);
+            one.set("change", l.change);
+            if (l.atEnd)
+                one.set("atEnd", true);
+            if (l.conditions.length() > 0)
+            {
+                Json@ when = Json();
+                for (uint k = 0; k < l.conditions.length(); k++)
+                {
+                    Json@ c = Json();
+                    c.add(l.conditions[k].value);
+                    c.add(l.conditions[k].test);
+                    c.add(l.conditions[k].than);
+                    when.add(c);
+                }
+                one.set("when", when);
+            }
+            ways.add(one);
+        }
+        j.set("links", ways);
+        return j.write();
+    }
+
+    // A graph from JSON, as text() makes, in place of the states and links there were. False, and nothing changed,
+    // if it isn't one. Then start() goes to where it says.
+    bool read(const string &in text)
+    {
+        Json@ j = Json();
+        string error;
+        if (!j.parse(text, error) || !j["states"].isArray)
+            return false;
+        states.resize(0);
+        links.resize(0);
+        route.resize(0);
+        state = "";
+        first = j["start"].text();
+        Json@ all = j["states"];
+        for (uint i = 0; i < all.count; i++)
+        {
+            Json@ one = all[i];
+            string name = one["name"].text();
+            if (name.isEmpty())
+                continue;
+            if (one["blend"].isArray)
+            {
+                array<string> names;
+                for (uint k = 0; k < one["blend"].count; k++)
+                    names.insertLast(one["blend"][k].text());
+                if (one.has("byY"))
+                {
+                    array<Vec2> at;
+                    for (uint k = 0; k < one["at"].count; k++)
+                        at.insertLast(Vec2(float(one["at"][k][0].number()), float(one["at"][k][1].number())));
+                    addBlend(name, names, at, one["by"].text(), one["byY"].text());
+                }
+                else
+                {
+                    array<float> at;
+                    for (uint k = 0; k < one["at"].count; k++)
+                        at.insertLast(float(one["at"][k].number()));
+                    addBlend(name, names, at, one["by"].text());
+                }
+            }
+            else
+                add(name, one["animation"].text(name), one["loop"].flag(true), one["next"].text());
+            for (uint k = 0; k < one["marks"].count; k++)
+                mark(name, float(one["marks"][k][0].number()), one["marks"][k][1].text());
+            states[states.length() - 1].place = Vec2(float(one["place"][0].number()), float(one["place"][1].number()));
+        }
+        Json@ ways = j["links"];
+        for (uint i = 0; i < ways.count; i++)
+        {
+            Json@ one = ways[i];
+            AnimationLink@ l = link(one["from"].text(), one["to"].text(), float(one["change"].number(0.25f)), false, one["atEnd"].flag());
+            for (uint k = 0; k < one["when"].count; k++)
+                l.when(one["when"][k][0].text(), one["when"][k][1].text(), float(one["when"][k][2].number()));
+        }
+        return true;
+    }
+
+    // The same from a file: moves.load("asset:robot-moves.json"), then moves.start().
+    bool load(const string &in name) { return read(Assets::read(name)); }
 }
