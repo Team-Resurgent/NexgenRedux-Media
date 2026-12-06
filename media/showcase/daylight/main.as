@@ -67,10 +67,12 @@ class DaylightScreen : Screen
         Space::reflectionBox(Vec3(-5, -0.2f, -5), Vec3(5, 4, 5), Vec3(0, 1.6f, 0));
     }
 
-    // Morning to evening and back, every forty seconds: round from one side of the window to the other, highest at noon.
+    // Morning to evening and back, every forty seconds (three minutes on the original Xbox, whose light is found more
+    // slowly): round from one side of the window to the other, highest at noon.
     void sunAt(float time)
     {
-        float day = 0.5f - 0.5f * cos(time * 6.2831853f / 40);
+        float length = App::platform == "Original Xbox" ? 180 : 40;
+        float day = 0.5f - 0.5f * cos(time * 6.2831853f / length);
         float round = (day - 0.5f) * 2.4f;
         float high = 0.18f + 0.62f * sin(day * 3.14159265f);
         Vec3 way(cos(high) * cos(round), sin(high), cos(high) * sin(round));
@@ -83,7 +85,7 @@ class DaylightScreen : Screen
     void startRelight()
     {
         if (App::platform == "Original Xbox")
-            Space::relight(30, 1);
+            Space::relight(120, 1);
         else if (App::platform == "Xbox 360")
             Space::relight(8, 4);
         else

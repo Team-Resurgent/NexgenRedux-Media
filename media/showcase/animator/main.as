@@ -1288,9 +1288,9 @@ class AnimatorScreen : Screen
             // Beside it, or under it when it is on the line across, where others may be close.
             Vec2 v = plane ? s.atPlane[k] : Vec2(s.at[k], 0);
             bool across = abs(v.y) < 0.01f && abs(v.x) > 0.01f;
-            float w = font.measure(s.blend[k]).x;
+            float wide = font.measure(s.blend[k]).x;
             if (across || !plane)
-                c.text(font, s.blend[k], p.x - w * 0.5f, p.y + (k % 2 == 0 ? 8 : -26));
+                c.text(font, s.blend[k], p.x - wide * 0.5f, p.y + (k % 2 == 0 ? 8 : -26));
             else
                 c.text(font, s.blend[k], p.x + 8, p.y - 10);
         }
